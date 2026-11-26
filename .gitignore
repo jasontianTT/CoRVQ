@@ -1,0 +1,11 @@
+# Build & temporary files
+build/
+*.o
+*.elf
+*.so
+*.a
+*.tar.xz
+*.tar.gz
+__pycache__/
+*.pyc
+.DS_Store

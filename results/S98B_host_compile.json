@@ -1,0 +1,225 @@
+{
+  "compiler": "Clang/LLVM 19.1.1 -O3 (unmodified CAST c53ac13 IR)",
+  "workloads": {
+    "hubbard_fsim_n16": {
+      "w256": {
+        "ops": 61,
+        "b2_runtime_once_export_ms": 1651.1,
+        "b2_runtime_once_llvm_8c_ms": 1883.4,
+        "b2_runtime_once_llvm_1c_ms": 14700.47,
+        "b2_runtime_once_total_8c_ms": 3534.5,
+        "b2_runtime_text_bytes": 117100,
+        "b1_const_step0_llvm_8c_ms": 1860.08,
+        "b1_const_step0_text_bytes": 102504,
+        "b1_const_5step_mean_llvm_8c_ms": 7296.69,
+        "b1_const_5step_mean_total_8c_ms": 8089.61,
+        "b1_const_5step_samples": [
+          {
+            "step": 0,
+            "export_ms": 828.91,
+            "llvm_8c_ms": 2483.36,
+            "llvm_1c_ms": 19562.5,
+            "total_8c_ms": 3312.27,
+            "text_bytes": 102504
+          },
+          {
+            "step": 25,
+            "export_ms": 773.5,
+            "llvm_8c_ms": 8045.07,
+            "llvm_1c_ms": 61253.23,
+            "total_8c_ms": 8818.57,
+            "text_bytes": 102528
+          },
+          {
+            "step": 50,
+            "export_ms": 822.51,
+            "llvm_8c_ms": 8429.37,
+            "llvm_1c_ms": 64044.69,
+            "total_8c_ms": 9251.88,
+            "text_bytes": 102520
+          },
+          {
+            "step": 75,
+            "export_ms": 757.86,
+            "llvm_8c_ms": 8810.23,
+            "llvm_1c_ms": 67169.41,
+            "total_8c_ms": 9568.08,
+            "text_bytes": 102512
+          },
+          {
+            "step": 90,
+            "export_ms": 781.87,
+            "llvm_8c_ms": 8715.41,
+            "llvm_1c_ms": 66342.59,
+            "total_8c_ms": 9497.27,
+            "text_bytes": 72366
+          }
+        ]
+      },
+      "w128": {
+        "ops": 61,
+        "b2_runtime_once_export_ms": 1729.8,
+        "b2_runtime_once_llvm_8c_ms": 1917.22,
+        "b2_runtime_once_llvm_1c_ms": 15026.63,
+        "b2_runtime_once_total_8c_ms": 3647.01,
+        "b2_runtime_text_bytes": 75224,
+        "b1_const_step0_llvm_8c_ms": 1960.49,
+        "b1_const_step0_text_bytes": 70272,
+        "b1_const_5step_mean_llvm_8c_ms": 8010.44,
+        "b1_const_5step_mean_total_8c_ms": 8768.47,
+        "b1_const_5step_samples": [
+          {
+            "step": 0,
+            "export_ms": 849.14,
+            "llvm_8c_ms": 7810.61,
+            "llvm_1c_ms": 59363.67,
+            "total_8c_ms": 8659.76,
+            "text_bytes": 70272
+          },
+          {
+            "step": 25,
+            "export_ms": 733.85,
+            "llvm_8c_ms": 7263.98,
+            "llvm_1c_ms": 55150.66,
+            "total_8c_ms": 7997.83,
+            "text_bytes": 70296
+          },
+          {
+            "step": 50,
+            "export_ms": 678.17,
+            "llvm_8c_ms": 7962.91,
+            "llvm_1c_ms": 60611.46,
+            "total_8c_ms": 8641.07,
+            "text_bytes": 70288
+          },
+          {
+            "step": 75,
+            "export_ms": 743.74,
+            "llvm_8c_ms": 8748.99,
+            "llvm_1c_ms": 66516.89,
+            "total_8c_ms": 9492.73,
+            "text_bytes": 70282
+          },
+          {
+            "step": 90,
+            "export_ms": 785.25,
+            "llvm_8c_ms": 8265.71,
+            "llvm_1c_ms": 63141.51,
+            "total_8c_ms": 9050.95,
+            "text_bytes": 47190
+          }
+        ]
+      }
+    },
+    "maxcut_qaoa_n16": {
+      "w256": {
+        "ops": 53,
+        "b2_runtime_once_export_ms": 1477.3,
+        "b2_runtime_once_llvm_8c_ms": 1553.48,
+        "b2_runtime_once_llvm_1c_ms": 12106.57,
+        "b2_runtime_once_total_8c_ms": 3030.78,
+        "b2_runtime_text_bytes": 139032,
+        "b1_const_step0_llvm_8c_ms": 1614.4,
+        "b1_const_step0_text_bytes": 67472,
+        "b1_const_5step_mean_llvm_8c_ms": 6790.18,
+        "b1_const_5step_mean_total_8c_ms": 7581.23,
+        "b1_const_5step_samples": [
+          {
+            "step": 0,
+            "export_ms": 778.33,
+            "llvm_8c_ms": 7210.88,
+            "llvm_1c_ms": 54220.36,
+            "total_8c_ms": 7989.21,
+            "text_bytes": 67472
+          },
+          {
+            "step": 25,
+            "export_ms": 895.45,
+            "llvm_8c_ms": 6751.86,
+            "llvm_1c_ms": 51210.64,
+            "total_8c_ms": 7647.3,
+            "text_bytes": 68124
+          },
+          {
+            "step": 50,
+            "export_ms": 814.17,
+            "llvm_8c_ms": 7006.72,
+            "llvm_1c_ms": 53185.97,
+            "total_8c_ms": 7820.89,
+            "text_bytes": 68416
+          },
+          {
+            "step": 75,
+            "export_ms": 750.27,
+            "llvm_8c_ms": 5901.79,
+            "llvm_1c_ms": 44772.12,
+            "total_8c_ms": 6652.06,
+            "text_bytes": 67622
+          },
+          {
+            "step": 90,
+            "export_ms": 717.01,
+            "llvm_8c_ms": 7079.67,
+            "llvm_1c_ms": 53539.75,
+            "total_8c_ms": 7796.68,
+            "text_bytes": 62112
+          }
+        ]
+      },
+      "w128": {
+        "ops": 53,
+        "b2_runtime_once_export_ms": 1769.06,
+        "b2_runtime_once_llvm_8c_ms": 2855.22,
+        "b2_runtime_once_llvm_1c_ms": 22465.42,
+        "b2_runtime_once_total_8c_ms": 4624.28,
+        "b2_runtime_text_bytes": 109972,
+        "b1_const_step0_llvm_8c_ms": 1767.08,
+        "b1_const_step0_text_bytes": 49812,
+        "b1_const_5step_mean_llvm_8c_ms": 7069.97,
+        "b1_const_5step_mean_total_8c_ms": 7864.23,
+        "b1_const_5step_samples": [
+          {
+            "step": 0,
+            "export_ms": 720.14,
+            "llvm_8c_ms": 7125.04,
+            "llvm_1c_ms": 54093.53,
+            "total_8c_ms": 7845.18,
+            "text_bytes": 49812
+          },
+          {
+            "step": 25,
+            "export_ms": 808.75,
+            "llvm_8c_ms": 6992.8,
+            "llvm_1c_ms": 52924.08,
+            "total_8c_ms": 7801.55,
+            "text_bytes": 50208
+          },
+          {
+            "step": 50,
+            "export_ms": 801.99,
+            "llvm_8c_ms": 6865.13,
+            "llvm_1c_ms": 51887.78,
+            "total_8c_ms": 7667.11,
+            "text_bytes": 50804
+          },
+          {
+            "step": 75,
+            "export_ms": 834.04,
+            "llvm_8c_ms": 7170.48,
+            "llvm_1c_ms": 54257.9,
+            "total_8c_ms": 8004.53,
+            "text_bytes": 51076
+          },
+          {
+            "step": 90,
+            "export_ms": 806.41,
+            "llvm_8c_ms": 7196.39,
+            "llvm_1c_ms": 55078.54,
+            "total_8c_ms": 8002.8,
+            "text_bytes": 44670
+          }
+        ]
+      }
+    }
+  }
+}
