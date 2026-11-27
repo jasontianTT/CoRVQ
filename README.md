@@ -1,6 +1,6 @@
 # CoRVQ: Decoupling Gate Fusion from Register Pressure for Compile-Free Quantum Circuit Simulation on RISC-V Vector Processors
 
-Reproducibility artifact accompanying the manuscript submitted to *Future Generation Computer Systems (FGCS)*.
+Official open-source reproducibility artifact (https://github.com/jasontianTT/CoRVQ) accompanying the manuscript submitted to *Future Generation Computer Systems (FGCS)*.
 
 ## Overview
 **CoRVQ** (Component-local Register reuse for Vectorized Quantum simulation) bounds live complex inputs of an in-place fused quantum operator by the maximum connected-component size $k \le d$ of its support graph $G_U$. This repository archives:
