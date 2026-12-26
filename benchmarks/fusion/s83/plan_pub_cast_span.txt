@@ -1,0 +1,127 @@
+S83PLANv1 14 10 3
+CASE adder_n10--adder_n10 10 3 data/public/adder_n10--adder_n10/input.qsim data/public/adder_n10--adder_n10/f3.s83prog 8
+PAIR 0 8 9
+PAIR 1 6 7
+PAIR 2 8 2
+PAIR 3 8 5
+PAIR 4 8 6
+PAIR 5 1 6
+PAIR 6 2 6
+PAIR 7 1 2
+CASE bigadder_n18--bigadder_n18 18 3 data/public/bigadder_n18--bigadder_n18/input.qsim data/public/bigadder_n18--bigadder_n18/f3.s83prog 8
+PAIR 0 8 9
+PAIR 1 6 7
+PAIR 2 8 2
+PAIR 3 8 5
+PAIR 4 8 6
+PAIR 5 1 6
+PAIR 6 2 6
+PAIR 7 1 2
+CASE bv_n14--bv_n14 14 3 data/public/bv_n14--bv_n14/input.qsim data/public/bv_n14--bv_n14/f3.s83prog 8
+PAIR 0 8 9
+PAIR 1 6 7
+PAIR 2 8 2
+PAIR 3 8 5
+PAIR 4 8 6
+PAIR 5 1 6
+PAIR 6 2 6
+PAIR 7 1 2
+CASE bv_n19--bv_n19 19 3 data/public/bv_n19--bv_n19/input.qsim data/public/bv_n19--bv_n19/f3.s83prog 8
+PAIR 0 8 9
+PAIR 1 6 7
+PAIR 2 8 2
+PAIR 3 8 5
+PAIR 4 8 6
+PAIR 5 1 6
+PAIR 6 2 6
+PAIR 7 1 2
+CASE dnn_n16--dnn_n16 16 3 data/public/dnn_n16--dnn_n16/input.qsim data/public/dnn_n16--dnn_n16/f3.s83prog 8
+PAIR 0 8 9
+PAIR 1 6 7
+PAIR 2 8 2
+PAIR 3 8 5
+PAIR 4 8 6
+PAIR 5 1 6
+PAIR 6 2 6
+PAIR 7 1 2
+CASE dnn_n8--dnn_n8 8 3 data/public/dnn_n8--dnn_n8/input.qsim data/public/dnn_n8--dnn_n8/f3.s83prog 8
+PAIR 0 8 9
+PAIR 1 6 7
+PAIR 2 8 2
+PAIR 3 8 5
+PAIR 4 8 6
+PAIR 5 1 6
+PAIR 6 2 6
+PAIR 7 1 2
+CASE gcm_n13--gcm_h6 13 3 data/public/gcm_n13--gcm_h6/input.qsim data/public/gcm_n13--gcm_h6/f3.s83prog 8
+PAIR 0 8 9
+PAIR 1 6 7
+PAIR 2 8 2
+PAIR 3 8 5
+PAIR 4 8 6
+PAIR 5 1 6
+PAIR 6 2 6
+PAIR 7 1 2
+CASE ising_n10--ising_n10 10 3 data/public/ising_n10--ising_n10/input.qsim data/public/ising_n10--ising_n10/f3.s83prog 8
+PAIR 0 8 9
+PAIR 1 6 7
+PAIR 2 8 2
+PAIR 3 8 5
+PAIR 4 8 6
+PAIR 5 1 6
+PAIR 6 2 6
+PAIR 7 1 2
+CASE multiplier_n15--multiplier_n15 15 3 data/public/multiplier_n15--multiplier_n15/input.qsim data/public/multiplier_n15--multiplier_n15/f3.s83prog 8
+PAIR 0 8 9
+PAIR 1 6 7
+PAIR 2 8 2
+PAIR 3 8 5
+PAIR 4 8 6
+PAIR 5 1 6
+PAIR 6 2 6
+PAIR 7 1 2
+CASE multiply_n13--multiply_n13 13 3 data/public/multiply_n13--multiply_n13/input.qsim data/public/multiply_n13--multiply_n13/f3.s83prog 8
+PAIR 0 8 9
+PAIR 1 6 7
+PAIR 2 8 2
+PAIR 3 8 5
+PAIR 4 8 6
+PAIR 5 1 6
+PAIR 6 2 6
+PAIR 7 1 2
+CASE qft_n18--qft_n18 18 3 data/public/qft_n18--qft_n18/input.qsim data/public/qft_n18--qft_n18/f3.s83prog 8
+PAIR 0 8 9
+PAIR 1 6 7
+PAIR 2 8 2
+PAIR 3 8 5
+PAIR 4 8 6
+PAIR 5 1 6
+PAIR 6 2 6
+PAIR 7 1 2
+CASE qram_n20--qram_n20 20 3 data/public/qram_n20--qram_n20/input.qsim data/public/qram_n20--qram_n20/f3.s83prog 8
+PAIR 0 8 9
+PAIR 1 6 7
+PAIR 2 8 2
+PAIR 3 8 5
+PAIR 4 8 6
+PAIR 5 1 6
+PAIR 6 2 6
+PAIR 7 1 2
+CASE sat_n11--sat_n11 11 3 data/public/sat_n11--sat_n11/input.qsim data/public/sat_n11--sat_n11/f3.s83prog 8
+PAIR 0 8 9
+PAIR 1 6 7
+PAIR 2 8 2
+PAIR 3 8 5
+PAIR 4 8 6
+PAIR 5 1 6
+PAIR 6 2 6
+PAIR 7 1 2
+CASE vqe_uccsd_n8--vqe_uccsd_n8 8 3 data/public/vqe_uccsd_n8--vqe_uccsd_n8/input.qsim data/public/vqe_uccsd_n8--vqe_uccsd_n8/f3.s83prog 8
+PAIR 0 8 9
+PAIR 1 6 7
+PAIR 2 8 2
+PAIR 3 8 5
+PAIR 4 8 6
+PAIR 5 1 6
+PAIR 6 2 6
+PAIR 7 1 2

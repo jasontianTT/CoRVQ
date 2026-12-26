@@ -1,25 +1,15 @@
-"""Prepare Campaign S84 (K230 live hardware + QEMU VLEN=128/256/512):
-- S84-A: FP64 double-precision (SEW=64) exact + universal RVV 1.0 kernels & K230 benchmark
-- S84-B: Exhaustive 21-partition universal zero-compile library (CoRVQ-Univ) + 6 unseen fSim/rxy circuits
-- S84-C: Mainstream open-source Google qsim baselines compiled with GCC 15 (-O3 -march=rv64gcv, F=3 & unfused F=1)
-- S84-D: VLEN-parametric CoRVQ-Span-Safe across VLEN = 128, 256, 512
-"""
+"""Build the three-qubit kernels and QEMU plans from the frozen input programs."""
 import json
 import math
 import pathlib
 import random
 import shutil
 import struct
-import sys
+from registry import ClassRegistry, emit_indexed_kernel, emit_unit_kernel
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-R11 = ROOT.parents[1]
-R15 = R11 / "extensions/20260919-dependency-confirmation-r15"
-R16 = R11 / "extensions/20260921-fgcs-evidence-r16"
-S81 = R11 / "extensions/20261122-k230-fgcs-p1-p3"
-sys.path.insert(0, str(R15 / "scripts"))
-sys.path.insert(0, str(S81 / "scripts"))
-from prepare_s81 import ClassRegistry, emit_indexed_kernel, emit_unit_kernel
+INPUTS = ROOT / "benchmarks/fusion"
+OUTPUT = ROOT / "build"
 
 
 def read_r12_program_with_ids(path):
@@ -459,20 +449,18 @@ def write_gate_probe(path, n, kind, k, q):
 
 
 def main():
-    gen = ROOT / "generated"
-    bun = ROOT / "bundle"
+    gen = OUTPUT / "generated"
+    bun = OUTPUT / "bundle"
     data = bun / "data"
-    if bun.exists():
-        shutil.rmtree(bun)
     gen.mkdir(parents=True, exist_ok=True)
     data.mkdir(parents=True, exist_ok=True)
 
     for tbl in ["strong.table", "novel.table"]:
-        shutil.copy2(R11 / "analysis/training-k230-p09" / tbl, data / tbl)
+        shutil.copy2(INPUTS / tbl, data / tbl)
 
     reg = ClassRegistry()
 
-    # 1. Register gate probes (so exact 137-class catalog matches S83 100%)
+    # 1. Register gate probes (first in the original registration order)
     fp64_gate_cases = []
     vlen_gate_cases = []
     for n in [12, 20]:
@@ -493,7 +481,7 @@ def main():
             vlen_gate_cases.append((f"vgate_{kind}_n16_q{''.join(map(str, q))}", 16, "NONE", rel_gate, 3))
 
     # 2. Register exact 137 classes from all 59 main-study circuits (14 public + 45 constructed)
-    r16_gen = R16 / "generated/confirmation-a01/k230"
+    r16_gen = INPUTS
     pub_dirs = sorted((r16_gen / "public").iterdir())
     fresh_all_dirs = sorted((r16_gen / "fresh").iterdir())
     assert len(pub_dirs) == 14 and len(fresh_all_dirs) == 45
@@ -525,7 +513,7 @@ def main():
 
     assert len(reg.classes) == 137, f"Expected 137 exact classes, got {len(reg.classes)}"
 
-    # 3. Generate 6 unseen continuous-angle / fermionic circuits (never seen by reg!)
+    # 3. Generate 6 unseen continuous-angle / fermionic circuits (outside the class registry)
     unseen_cases = []
     for n, layers, seed in [(12, 5, 2026112201), (16, 4, 2026112202), (18, 3, 2026112203)]:
         cid = f"unseen_fsim_hubbard_n{n}"

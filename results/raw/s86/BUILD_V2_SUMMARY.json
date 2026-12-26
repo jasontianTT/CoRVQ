@@ -1,0 +1,11 @@
+{
+  "s86_univ4q_fp32_text_bytes": 358038,
+  "s86_univ4q_fp64_text_bytes": 361200,
+  "rv2_elf_bytes": 7830304,
+  "rv2_elf_xz_bytes": 1429556,
+  "rv2_elf_sha256": "fee7d4200c4a462957c6a898fa1d2eb27411839c64c135f2e6f9feed6bb29368",
+  "rv2_elf_xz_sha256": "9e00f24ff48ad487f73368b9a0eecf8e7cfe863e5079a1ed6f4cb1a73e873fa8",
+  "k230_elf_bytes": 8765856,
+  "k230_bundle_bytes": 1821896,
+  "k230_bundle_sha256": "136e0e9aa452d2894deb46fd58a8fc07afe35a83ed5e0b7b245165f11d4b0f60"
+}

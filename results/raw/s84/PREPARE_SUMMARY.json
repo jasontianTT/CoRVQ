@@ -1,0 +1,291 @@
+{
+  "exact_classes_count": 137,
+  "universal_partitions_count": 21,
+  "universal_partitions": [
+    {
+      "univ_id": 0,
+      "partition": [
+        7,
+        1
+      ],
+      "max_k": 7,
+      "cert_lmul": 1,
+      "fmas_per_group": 50
+    },
+    {
+      "univ_id": 1,
+      "partition": [
+        6,
+        2
+      ],
+      "max_k": 6,
+      "cert_lmul": 2,
+      "fmas_per_group": 40
+    },
+    {
+      "univ_id": 2,
+      "partition": [
+        6,
+        1,
+        1
+      ],
+      "max_k": 6,
+      "cert_lmul": 2,
+      "fmas_per_group": 38
+    },
+    {
+      "univ_id": 3,
+      "partition": [
+        5,
+        3
+      ],
+      "max_k": 5,
+      "cert_lmul": 2,
+      "fmas_per_group": 34
+    },
+    {
+      "univ_id": 4,
+      "partition": [
+        5,
+        2,
+        1
+      ],
+      "max_k": 5,
+      "cert_lmul": 2,
+      "fmas_per_group": 30
+    },
+    {
+      "univ_id": 5,
+      "partition": [
+        5,
+        1,
+        1,
+        1
+      ],
+      "max_k": 5,
+      "cert_lmul": 2,
+      "fmas_per_group": 28
+    },
+    {
+      "univ_id": 6,
+      "partition": [
+        4,
+        4
+      ],
+      "max_k": 4,
+      "cert_lmul": 2,
+      "fmas_per_group": 32
+    },
+    {
+      "univ_id": 7,
+      "partition": [
+        4,
+        3,
+        1
+      ],
+      "max_k": 4,
+      "cert_lmul": 2,
+      "fmas_per_group": 26
+    },
+    {
+      "univ_id": 8,
+      "partition": [
+        4,
+        2,
+        2
+      ],
+      "max_k": 4,
+      "cert_lmul": 2,
+      "fmas_per_group": 24
+    },
+    {
+      "univ_id": 9,
+      "partition": [
+        4,
+        2,
+        1,
+        1
+      ],
+      "max_k": 4,
+      "cert_lmul": 2,
+      "fmas_per_group": 22
+    },
+    {
+      "univ_id": 10,
+      "partition": [
+        4,
+        1,
+        1,
+        1,
+        1
+      ],
+      "max_k": 4,
+      "cert_lmul": 2,
+      "fmas_per_group": 20
+    },
+    {
+      "univ_id": 11,
+      "partition": [
+        3,
+        3,
+        2
+      ],
+      "max_k": 3,
+      "cert_lmul": 2,
+      "fmas_per_group": 22
+    },
+    {
+      "univ_id": 12,
+      "partition": [
+        3,
+        3,
+        1,
+        1
+      ],
+      "max_k": 3,
+      "cert_lmul": 2,
+      "fmas_per_group": 20
+    },
+    {
+      "univ_id": 13,
+      "partition": [
+        3,
+        2,
+        2,
+        1
+      ],
+      "max_k": 3,
+      "cert_lmul": 2,
+      "fmas_per_group": 18
+    },
+    {
+      "univ_id": 14,
+      "partition": [
+        3,
+        2,
+        1,
+        1,
+        1
+      ],
+      "max_k": 3,
+      "cert_lmul": 2,
+      "fmas_per_group": 16
+    },
+    {
+      "univ_id": 15,
+      "partition": [
+        3,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "max_k": 3,
+      "cert_lmul": 2,
+      "fmas_per_group": 14
+    },
+    {
+      "univ_id": 16,
+      "partition": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "max_k": 2,
+      "cert_lmul": 4,
+      "fmas_per_group": 16
+    },
+    {
+      "univ_id": 17,
+      "partition": [
+        2,
+        2,
+        2,
+        1,
+        1
+      ],
+      "max_k": 2,
+      "cert_lmul": 4,
+      "fmas_per_group": 14
+    },
+    {
+      "univ_id": 18,
+      "partition": [
+        2,
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "max_k": 2,
+      "cert_lmul": 4,
+      "fmas_per_group": 12
+    },
+    {
+      "univ_id": 19,
+      "partition": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "max_k": 2,
+      "cert_lmul": 4,
+      "fmas_per_group": 10
+    },
+    {
+      "univ_id": 20,
+      "partition": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "max_k": 1,
+      "cert_lmul": 4,
+      "fmas_per_group": 8
+    }
+  ],
+  "fp32_k230_cases": 29,
+  "fp64_k230_cases": 29,
+  "unseen_cases": [
+    "unseen_fsim_hubbard_n12",
+    "unseen_fsim_hubbard_n16",
+    "unseen_fsim_hubbard_n18",
+    "unseen_rxy_cp_n12",
+    "unseen_rxy_cp_n16",
+    "unseen_rxy_cp_n18"
+  ],
+  "fp64_gate_cases": [
+    "gate_block4_n20_q024",
+    "gate_block4_n20_q346",
+    "gate_block2_n20_q024",
+    "gate_block2_n20_q346",
+    "gate_diagonal_n20_q024",
+    "gate_diagonal_n20_q346"
+  ],
+  "vlen_gate_cases": [
+    "vgate_block4_n16_q012",
+    "vgate_block4_n16_q234",
+    "vgate_block4_n16_q345",
+    "vgate_block4_n16_q456",
+    "vgate_block2_n16_q012",
+    "vgate_block2_n16_q234",
+    "vgate_block2_n16_q345",
+    "vgate_block2_n16_q456",
+    "vgate_diagonal_n16_q012",
+    "vgate_diagonal_n16_q234",
+    "vgate_diagonal_n16_q345",
+    "vgate_diagonal_n16_q456"
+  ]
+}

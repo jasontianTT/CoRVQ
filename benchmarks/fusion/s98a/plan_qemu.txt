@@ -1,0 +1,14 @@
+S98A_FP32 1 13 2 1 0
+CASE adder_n10--adder_n10 10 data/public/adder_n10--adder_n10/input.qsim
+CASE bv_n14--bv_n14 14 data/public/bv_n14--bv_n14/input.qsim
+CASE dnn_n8--dnn_n8 8 data/public/dnn_n8--dnn_n8/input.qsim
+CASE gcm_n13--gcm_h6 13 data/public/gcm_n13--gcm_h6/input.qsim
+CASE ising_n10--ising_n10 10 data/public/ising_n10--ising_n10/input.qsim
+CASE multiply_n13--multiply_n13 13 data/public/multiply_n13--multiply_n13/input.qsim
+CASE sat_n11--sat_n11 11 data/public/sat_n11--sat_n11/input.qsim
+CASE vqe_uccsd_n8--vqe_uccsd_n8 8 data/public/vqe_uccsd_n8--vqe_uccsd_n8/input.qsim
+CASE grid_rotation_cz-n12-s202609210101 12 data/fresh/grid_rotation_cz-n12-s202609210101/input.qsim
+CASE random_3_regular_maxcut_qaoa_p4-n12-s202609210101 12 data/fresh/random_3_regular_maxcut_qaoa_p4-n12-s202609210101/input.qsim
+CASE random_pair_rotation_cz-n12-s202609210101 12 data/fresh/random_pair_rotation_cz-n12-s202609210101/input.qsim
+CASE unseen_fsim_hubbard_n12 12 data/unseen/unseen_fsim_hubbard_n12/input.qsim
+CASE unseen_rxy_cp_n12 12 data/unseen/unseen_rxy_cp_n12/input.qsim

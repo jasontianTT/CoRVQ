@@ -1,0 +1,73 @@
+S83PLANv1 9 10 3
+CASE grid_rotation_cz-n12-s202609210101 12 3 data/fresh/grid_rotation_cz-n12-s202609210101/input.qsim data/fresh/grid_rotation_cz-n12-s202609210101/f3.s83prog 7
+PAIR 0 8 9
+PAIR 1 6 7
+PAIR 2 8 2
+PAIR 3 8 6
+PAIR 4 1 6
+PAIR 5 2 6
+PAIR 6 1 2
+CASE grid_rotation_cz-n16-s202609210101 16 3 data/fresh/grid_rotation_cz-n16-s202609210101/input.qsim data/fresh/grid_rotation_cz-n16-s202609210101/f3.s83prog 7
+PAIR 0 8 9
+PAIR 1 6 7
+PAIR 2 8 2
+PAIR 3 8 6
+PAIR 4 1 6
+PAIR 5 2 6
+PAIR 6 1 2
+CASE grid_rotation_cz-n20-s202609210101 20 3 data/fresh/grid_rotation_cz-n20-s202609210101/input.qsim data/fresh/grid_rotation_cz-n20-s202609210101/f3.s83prog 7
+PAIR 0 8 9
+PAIR 1 6 7
+PAIR 2 8 2
+PAIR 3 8 6
+PAIR 4 1 6
+PAIR 5 2 6
+PAIR 6 1 2
+CASE random_3_regular_maxcut_qaoa_p4-n12-s202609210101 12 3 data/fresh/random_3_regular_maxcut_qaoa_p4-n12-s202609210101/input.qsim data/fresh/random_3_regular_maxcut_qaoa_p4-n12-s202609210101/f3.s83prog 7
+PAIR 0 8 9
+PAIR 1 6 7
+PAIR 2 8 2
+PAIR 3 8 6
+PAIR 4 1 6
+PAIR 5 2 6
+PAIR 6 1 2
+CASE random_3_regular_maxcut_qaoa_p4-n16-s202609210101 16 3 data/fresh/random_3_regular_maxcut_qaoa_p4-n16-s202609210101/input.qsim data/fresh/random_3_regular_maxcut_qaoa_p4-n16-s202609210101/f3.s83prog 7
+PAIR 0 8 9
+PAIR 1 6 7
+PAIR 2 8 2
+PAIR 3 8 6
+PAIR 4 1 6
+PAIR 5 2 6
+PAIR 6 1 2
+CASE random_3_regular_maxcut_qaoa_p4-n20-s202609210101 20 3 data/fresh/random_3_regular_maxcut_qaoa_p4-n20-s202609210101/input.qsim data/fresh/random_3_regular_maxcut_qaoa_p4-n20-s202609210101/f3.s83prog 7
+PAIR 0 8 9
+PAIR 1 6 7
+PAIR 2 8 2
+PAIR 3 8 6
+PAIR 4 1 6
+PAIR 5 2 6
+PAIR 6 1 2
+CASE random_pair_rotation_cz-n12-s202609210101 12 3 data/fresh/random_pair_rotation_cz-n12-s202609210101/input.qsim data/fresh/random_pair_rotation_cz-n12-s202609210101/f3.s83prog 7
+PAIR 0 8 9
+PAIR 1 6 7
+PAIR 2 8 2
+PAIR 3 8 6
+PAIR 4 1 6
+PAIR 5 2 6
+PAIR 6 1 2
+CASE random_pair_rotation_cz-n16-s202609210101 16 3 data/fresh/random_pair_rotation_cz-n16-s202609210101/input.qsim data/fresh/random_pair_rotation_cz-n16-s202609210101/f3.s83prog 7
+PAIR 0 8 9
+PAIR 1 6 7
+PAIR 2 8 2
+PAIR 3 8 6
+PAIR 4 1 6
+PAIR 5 2 6
+PAIR 6 1 2
+CASE random_pair_rotation_cz-n20-s202609210101 20 3 data/fresh/random_pair_rotation_cz-n20-s202609210101/input.qsim data/fresh/random_pair_rotation_cz-n20-s202609210101/f3.s83prog 7
+PAIR 0 8 9
+PAIR 1 6 7
+PAIR 2 8 2
+PAIR 3 8 6
+PAIR 4 1 6
+PAIR 5 2 6
+PAIR 6 1 2

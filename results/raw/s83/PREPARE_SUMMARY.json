@@ -1,0 +1,12 @@
+{
+  "unique_corvq_classes_23_circuits_plus_gates": 119,
+  "unique_corvq_classes_all_59_circuits_plus_gates": 137,
+  "total_fused_ops_59_circuits": 4298,
+  "eligible_component_ops_59_circuits": 2584,
+  "total_cast_objs_23_circuits": 1222,
+  "gate_cases": 18,
+  "pub_cases": 14,
+  "fresh_s1_cases": 9,
+  "fresh_s2_s5_cases": 36,
+  "total_cases_per_boot": 77
+}

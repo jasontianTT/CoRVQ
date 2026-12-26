@@ -1,0 +1,25 @@
+{
+  "corvq_137_classes_all_slots_text_bytes": 361774,
+  "adapted_cast_23_circuits_text_bytes": 2462264,
+  "payload_elf_bytes": 9818592,
+  "bundle_tar_xz_bytes": 2877240,
+  "bundle_sha256": "9aff78db4761cc6ee2b8eff873777dc9ecc07a8f2900e02f879bd805a626355f",
+  "qemu_verify": {
+    "plan_gate_safe.txt": {
+      "admissions": 90,
+      "worst_err": 7.450580596923828e-09
+    },
+    "plan_pub_cast_span.txt": {
+      "admissions": 98,
+      "worst_err": 3.0547380447387695e-06
+    },
+    "plan_fresh_s1_cast_span.txt": {
+      "admissions": 54,
+      "worst_err": 1.2665987014770508e-07
+    },
+    "plan_fresh_s2_s5_span.txt": {
+      "admissions": 144,
+      "worst_err": 1.341104507446289e-07
+    }
+  }
+}

@@ -1,0 +1,98 @@
+#pragma once
+#include "kernels.h"
+extern "C" void pt_r10_auto_h1_p0(float* const*,size_t,const float*);
+extern "C" void pt_r10_cast_h1_p0_w2(float* const*,size_t,const float*);
+extern "C" void pt_r10_cast_h1_p0_w4(float* const*,size_t,const float*);
+extern "C" void pt_r10_cast_h1_p0_w8(float* const*,size_t,const float*);
+extern "C" void pt_r10_cast_h1_p0_w16(float* const*,size_t,const float*);
+extern "C" void pt_r10_auto_h1_p1(float* const*,size_t,const float*);
+extern "C" void pt_r10_cast_h1_p1_w2(float* const*,size_t,const float*);
+extern "C" void pt_r10_cast_h1_p1_w4(float* const*,size_t,const float*);
+extern "C" void pt_r10_cast_h1_p1_w8(float* const*,size_t,const float*);
+extern "C" void pt_r10_cast_h1_p1_w16(float* const*,size_t,const float*);
+extern "C" void pt_r10_auto_h2_p0(float* const*,size_t,const float*);
+extern "C" void pt_r10_cast_h2_p0_w2(float* const*,size_t,const float*);
+extern "C" void pt_r10_cast_h2_p0_w4(float* const*,size_t,const float*);
+extern "C" void pt_r10_cast_h2_p0_w8(float* const*,size_t,const float*);
+extern "C" void pt_r10_cast_h2_p0_w16(float* const*,size_t,const float*);
+extern "C" void pt_r10_auto_h2_p1(float* const*,size_t,const float*);
+extern "C" void pt_r10_cast_h2_p1_w2(float* const*,size_t,const float*);
+extern "C" void pt_r10_cast_h2_p1_w4(float* const*,size_t,const float*);
+extern "C" void pt_r10_cast_h2_p1_w8(float* const*,size_t,const float*);
+extern "C" void pt_r10_cast_h2_p1_w16(float* const*,size_t,const float*);
+extern "C" void pt_r10_auto_h2_p2(float* const*,size_t,const float*);
+extern "C" void pt_r10_cast_h2_p2_w2(float* const*,size_t,const float*);
+extern "C" void pt_r10_cast_h2_p2_w4(float* const*,size_t,const float*);
+extern "C" void pt_r10_cast_h2_p2_w8(float* const*,size_t,const float*);
+extern "C" void pt_r10_cast_h2_p2_w16(float* const*,size_t,const float*);
+extern "C" void pt_r10_auto_h3_p0(float* const*,size_t,const float*);
+extern "C" void pt_r10_cast_h3_p0_w2(float* const*,size_t,const float*);
+extern "C" void pt_r10_cast_h3_p0_w4(float* const*,size_t,const float*);
+extern "C" void pt_r10_cast_h3_p0_w8(float* const*,size_t,const float*);
+extern "C" void pt_r10_cast_h3_p0_w16(float* const*,size_t,const float*);
+extern "C" void pt_r10_auto_h3_p1(float* const*,size_t,const float*);
+extern "C" void pt_r10_cast_h3_p1_w2(float* const*,size_t,const float*);
+extern "C" void pt_r10_cast_h3_p1_w4(float* const*,size_t,const float*);
+extern "C" void pt_r10_cast_h3_p1_w8(float* const*,size_t,const float*);
+extern "C" void pt_r10_cast_h3_p1_w16(float* const*,size_t,const float*);
+extern "C" void pt_r10_auto_h3_p2(float* const*,size_t,const float*);
+extern "C" void pt_r10_cast_h3_p2_w2(float* const*,size_t,const float*);
+extern "C" void pt_r10_cast_h3_p2_w4(float* const*,size_t,const float*);
+extern "C" void pt_r10_cast_h3_p2_w8(float* const*,size_t,const float*);
+extern "C" void pt_r10_cast_h3_p2_w16(float* const*,size_t,const float*);
+extern "C" void pt_r10_auto_h3_p3(float* const*,size_t,const float*);
+extern "C" void pt_r10_cast_h3_p3_w2(float* const*,size_t,const float*);
+extern "C" void pt_r10_cast_h3_p3_w4(float* const*,size_t,const float*);
+extern "C" void pt_r10_cast_h3_p3_w8(float* const*,size_t,const float*);
+extern "C" void pt_r10_cast_h3_p3_w16(float* const*,size_t,const float*);
+inline R1Kernel R10Auto(unsigned h,unsigned p) {
+switch(h*4+p) {
+case 4:return pt_r10_auto_h1_p0;
+case 5:return pt_r10_auto_h1_p1;
+case 8:return pt_r10_auto_h2_p0;
+case 9:return pt_r10_auto_h2_p1;
+case 10:return pt_r10_auto_h2_p2;
+case 12:return pt_r10_auto_h3_p0;
+case 13:return pt_r10_auto_h3_p1;
+case 14:return pt_r10_auto_h3_p2;
+case 15:return pt_r10_auto_h3_p3;
+default:return nullptr;}}
+inline R1Kernel R10Cast(unsigned h,unsigned p,unsigned width) {
+switch(width*16+h*4+p) {
+case 36:return pt_r10_cast_h1_p0_w2;
+case 37:return pt_r10_cast_h1_p1_w2;
+case 40:return pt_r10_cast_h2_p0_w2;
+case 41:return pt_r10_cast_h2_p1_w2;
+case 42:return pt_r10_cast_h2_p2_w2;
+case 44:return pt_r10_cast_h3_p0_w2;
+case 45:return pt_r10_cast_h3_p1_w2;
+case 46:return pt_r10_cast_h3_p2_w2;
+case 47:return pt_r10_cast_h3_p3_w2;
+case 68:return pt_r10_cast_h1_p0_w4;
+case 69:return pt_r10_cast_h1_p1_w4;
+case 72:return pt_r10_cast_h2_p0_w4;
+case 73:return pt_r10_cast_h2_p1_w4;
+case 74:return pt_r10_cast_h2_p2_w4;
+case 76:return pt_r10_cast_h3_p0_w4;
+case 77:return pt_r10_cast_h3_p1_w4;
+case 78:return pt_r10_cast_h3_p2_w4;
+case 79:return pt_r10_cast_h3_p3_w4;
+case 132:return pt_r10_cast_h1_p0_w8;
+case 133:return pt_r10_cast_h1_p1_w8;
+case 136:return pt_r10_cast_h2_p0_w8;
+case 137:return pt_r10_cast_h2_p1_w8;
+case 138:return pt_r10_cast_h2_p2_w8;
+case 140:return pt_r10_cast_h3_p0_w8;
+case 141:return pt_r10_cast_h3_p1_w8;
+case 142:return pt_r10_cast_h3_p2_w8;
+case 143:return pt_r10_cast_h3_p3_w8;
+case 260:return pt_r10_cast_h1_p0_w16;
+case 261:return pt_r10_cast_h1_p1_w16;
+case 264:return pt_r10_cast_h2_p0_w16;
+case 265:return pt_r10_cast_h2_p1_w16;
+case 266:return pt_r10_cast_h2_p2_w16;
+case 268:return pt_r10_cast_h3_p0_w16;
+case 269:return pt_r10_cast_h3_p1_w16;
+case 270:return pt_r10_cast_h3_p2_w16;
+case 271:return pt_r10_cast_h3_p3_w16;
+default:return width==1?R10Auto(h,p):nullptr;}}

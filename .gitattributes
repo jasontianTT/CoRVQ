@@ -1,0 +1,11 @@
+*.a binary
+*.o binary
+*.png binary
+*.S text eol=lf
+*.ll text eol=lf
+*.sha256 text eol=lf
+results/raw/** -text whitespace=cr-at-eol
+results/plotting_data/*.jsonl -text whitespace=cr-at-eol
+third_party/qsim/** whitespace=cr-at-eol
+src/core/** whitespace=cr-at-eol
+src/generated/** whitespace=cr-at-eol

@@ -8,6 +8,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parent
 CHECKS = (
+    "experiments/replay_early.py",
     "experiments/expA_fusion_ablation/analyze_s98a.py",
     "experiments/expB_dynamic_sweeps/analyze_s98b.py",
     "experiments/expC_multicore_cosched/analyze_s98c.py",
@@ -34,7 +35,7 @@ def main():
         print(f"Running {script}", flush=True)
         result = subprocess.run(command, cwd=ROOT, stdout=subprocess.PIPE, encoding="utf-8")
         lines = result.stdout.splitlines()
-        if args.verbose or result.returncode or script.endswith("check_public_results.py"):
+        if args.verbose or result.returncode or script.endswith(("check_public_results.py", "replay_early.py")):
             print(result.stdout, end="")
         elif lines and script in CHECKS:
             print(lines[-1])

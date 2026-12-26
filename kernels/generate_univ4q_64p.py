@@ -3,7 +3,7 @@ in both FP32 and FP64 VLA RVV 1.0 assembly, plus s86_univ4q.h."""
 import json
 import pathlib
 
-V2_DIR = pathlib.Path(__file__).resolve().parent
+V2_DIR = pathlib.Path(__file__).resolve().parents[1] / "build"
 GEN = V2_DIR / "generated"
 GEN.mkdir(parents=True, exist_ok=True)
 
@@ -389,7 +389,7 @@ def main():
     ]
     (GEN / "s86_univ4q.h").write_text("\n".join(hdr) + "\n", newline="\n")
     (GEN / "UNIV4Q_META.json").write_text(json.dumps(meta, indent=2) + "\n")
-    print(f"Generated 64-partition CoRVQ-Univ4Q FP32 & FP64 assembly ({len(asm32)} / {len(asm64)} lines)!")
+    print("Generated the FP32 and FP64 four-qubit kernels.")
 
 
 if __name__ == "__main__":

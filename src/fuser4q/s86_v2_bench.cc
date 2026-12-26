@@ -24,7 +24,7 @@
 
 #include "seqfor.h"
 #include "r16_for.h"
-#include "../../../../src/candidates.h"
+#include "candidates.h"
 #include "s86_univ4q.h"
 #include "circuit_qsim_parser.h"
 #include "fuser_mqubit.h"

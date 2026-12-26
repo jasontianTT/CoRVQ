@@ -1,0 +1,67 @@
+S85PLAN_FP64 1 11 1 0 0
+CASE adder_n10--adder_n10 10 3 data/public/adder_n10--adder_n10/input.qsim data/public/adder_n10--adder_n10/f3.s85prog NONE 5
+PAIR 0 4 5
+PAIR 1 1 2
+PAIR 2 1 3
+PAIR 3 1 4
+PAIR 4 6 4
+CASE bv_n14--bv_n14 14 3 data/public/bv_n14--bv_n14/input.qsim data/public/bv_n14--bv_n14/f3.s85prog NONE 5
+PAIR 0 4 5
+PAIR 1 1 2
+PAIR 2 1 3
+PAIR 3 1 4
+PAIR 4 6 4
+CASE dnn_n8--dnn_n8 8 3 data/public/dnn_n8--dnn_n8/input.qsim data/public/dnn_n8--dnn_n8/f3.s85prog NONE 5
+PAIR 0 4 5
+PAIR 1 1 2
+PAIR 2 1 3
+PAIR 3 1 4
+PAIR 4 6 4
+CASE gcm_n13--gcm_h6 13 3 data/public/gcm_n13--gcm_h6/input.qsim data/public/gcm_n13--gcm_h6/f3.s85prog NONE 5
+PAIR 0 4 5
+PAIR 1 1 2
+PAIR 2 1 3
+PAIR 3 1 4
+PAIR 4 6 4
+CASE ising_n10--ising_n10 10 3 data/public/ising_n10--ising_n10/input.qsim data/public/ising_n10--ising_n10/f3.s85prog NONE 5
+PAIR 0 4 5
+PAIR 1 1 2
+PAIR 2 1 3
+PAIR 3 1 4
+PAIR 4 6 4
+CASE multiply_n13--multiply_n13 13 3 data/public/multiply_n13--multiply_n13/input.qsim data/public/multiply_n13--multiply_n13/f3.s85prog NONE 5
+PAIR 0 4 5
+PAIR 1 1 2
+PAIR 2 1 3
+PAIR 3 1 4
+PAIR 4 6 4
+CASE sat_n11--sat_n11 11 3 data/public/sat_n11--sat_n11/input.qsim data/public/sat_n11--sat_n11/f3.s85prog NONE 5
+PAIR 0 4 5
+PAIR 1 1 2
+PAIR 2 1 3
+PAIR 3 1 4
+PAIR 4 6 4
+CASE vqe_uccsd_n8--vqe_uccsd_n8 8 3 data/public/vqe_uccsd_n8--vqe_uccsd_n8/input.qsim data/public/vqe_uccsd_n8--vqe_uccsd_n8/f3.s85prog NONE 5
+PAIR 0 4 5
+PAIR 1 1 2
+PAIR 2 1 3
+PAIR 3 1 4
+PAIR 4 6 4
+CASE grid_rotation_cz-n12-s202609210101 12 3 data/fresh/grid_rotation_cz-n12-s202609210101/input.qsim data/fresh/grid_rotation_cz-n12-s202609210101/f3.s85prog NONE 5
+PAIR 0 4 5
+PAIR 1 1 2
+PAIR 2 1 3
+PAIR 3 1 4
+PAIR 4 6 4
+CASE random_3_regular_maxcut_qaoa_p4-n12-s202609210101 12 3 data/fresh/random_3_regular_maxcut_qaoa_p4-n12-s202609210101/input.qsim data/fresh/random_3_regular_maxcut_qaoa_p4-n12-s202609210101/f3.s85prog NONE 5
+PAIR 0 4 5
+PAIR 1 1 2
+PAIR 2 1 3
+PAIR 3 1 4
+PAIR 4 6 4
+CASE random_pair_rotation_cz-n12-s202609210101 12 3 data/fresh/random_pair_rotation_cz-n12-s202609210101/input.qsim data/fresh/random_pair_rotation_cz-n12-s202609210101/f3.s85prog NONE 5
+PAIR 0 4 5
+PAIR 1 1 2
+PAIR 2 1 3
+PAIR 3 1 4
+PAIR 4 6 4

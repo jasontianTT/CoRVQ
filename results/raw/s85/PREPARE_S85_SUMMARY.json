@@ -1,0 +1,14 @@
+{
+  "total_orig_cast256_objs": 948,
+  "total_adapted_cast256_ll": 980,
+  "public_adapted_occurrences": "1662/2002 (83.0%)",
+  "constructed_adapted_occurrences": "104/115 (90.4%)",
+  "fallback_reasons": {
+    "arithmetic vector width is not eight": 87,
+    "missing primary packed load alignment": 242,
+    "final stores do not exactly cover the original task": 16,
+    "normal CAST eliminated loop; unchanged optimized fallback": 6
+  },
+  "rv2_fp32_cases": 29,
+  "rv2_fp64_cases": 29
+}

@@ -1,14 +1,11 @@
-"""Analyze S86-v2 (Two-Stage CoRVQ-Fuser + 64-partition CoRVQ-Univ4Q at F = 4)
-across live OrangePi RV2 (VLEN=256, 1T & 4T) and Canaan K230 (VLEN=128, 1T)."""
+"""Compare three- and four-qubit fusion on K230 and RV2."""
 import json
 import math
 import pathlib
 import random
 from collections import defaultdict
 
-V2 = pathlib.Path(__file__).resolve().parent
-BLD = V2 / "build"
-RES = V2 / "results"
+RES = pathlib.Path(__file__).resolve().parents[2] / "results/raw/s86"
 
 
 def gmean(vals):
@@ -172,28 +169,15 @@ def parse_board(raw_path):
     return board_out
 
 
-def main():
-    bld = json.loads((BLD / "BUILD_V2_SUMMARY.json").read_text())
+def analyze():
+    bld = json.loads((RES / "BUILD_V2_SUMMARY.json").read_text(encoding="utf-8"))
     out = {"build_info": bld}
-    rv2_raw = RES / "rv2_s86_v2_fp32_measure/raw.jsonl"
-    k230_raw = RES / "k230_s86_v2_fp32_measure/raw.jsonl"
-    if rv2_raw.exists():
-        out["rv2_vlen256"] = parse_board(rv2_raw)
-    if k230_raw.exists():
-        out["k230_vlen128"] = parse_board(k230_raw)
-    (RES / "S86_V2_SUMMARY.json").write_text(json.dumps(out, indent=2) + "\n")
-    for bname in ["rv2_vlen256", "k230_vlen128"]:
-        if bname not in out:
-            continue
-        bdata = out[bname]
-        print(f"=== {bname} (boot={bdata['boot_id'][:8]}, VLEN={bdata['vlen_bits']}, obs={bdata['observations']}, err={bdata['worst_error']:.2e}) ===")
-        sd = bdata["static_fuser_decomposition"]["public_14"]
-        print(f"  Public-14 ops: F3={sd['f3_ops']} | F4_blind={sd['f4_blind_ops']} (fb={sd['f4_blind_h4_fallback']}) | CoRVQ-Fuser={sd['f4_fuser_ops']} (wide_h4={sd['f4_fuser_h4_wide']}, fb={sd['f4_fuser_h4_fallback']})")
-        for th, td in bdata["by_threads"].items():
-            for cn in ["public_14", "constructed_9", "unseen_fsim_3"]:
-                d = td[cn]
-                print(f"  [{th} {cn:13s}] F3={d['gmean_latency_ms']['f3']:.3f}ms, F4_blind={d['gmean_latency_ms']['f4_blind']:.3f}ms, F4_fuser={d['gmean_latency_ms']['f4_fuser']:.3f}ms => {d['fuser_speedup_over_blind_f4']['gmean']:.2f}x vs blind F4 | {d['fuser_f4_speedup_over_f3']['gmean']:.4f}x vs F3 (max={d['fuser_f4_speedup_over_f3']['max']:.3f}x)")
+    rv2_raw = RES / "rv2_s86_v2_fp32.jsonl"
+    k230_raw = RES / "k230_s86_v2_fp32.jsonl"
+    out["rv2_vlen256"] = parse_board(rv2_raw)
+    out["k230_vlen128"] = parse_board(k230_raw)
+    return out
 
 
 if __name__ == "__main__":
-    main()
+    print(json.dumps(analyze(), indent=2))

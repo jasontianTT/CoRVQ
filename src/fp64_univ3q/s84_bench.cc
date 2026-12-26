@@ -14,7 +14,7 @@
 
 #include "seqfor.h"
 #include "r16_for.h"
-#include "../../../src/candidates.h"
+#include "candidates.h"
 #include "s84_kernels.h"
 #include "qsim_baselines.h"
 #include "circuit_qsim_parser.h"

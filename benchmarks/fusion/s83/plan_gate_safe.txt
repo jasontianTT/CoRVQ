@@ -1,0 +1,109 @@
+S83PLANv1 18 10 3
+CASE gate_block4_n12_q012 12 3 NONE data/gate/gate_block4_n12_q012.s83prog 5
+PAIR 0 6 7
+PAIR 1 1 2
+PAIR 2 2 5
+PAIR 3 2 6
+PAIR 4 1 6
+CASE gate_block4_n12_q024 12 3 NONE data/gate/gate_block4_n12_q024.s83prog 5
+PAIR 0 6 7
+PAIR 1 1 2
+PAIR 2 2 5
+PAIR 3 2 6
+PAIR 4 1 6
+CASE gate_block4_n12_q346 12 3 NONE data/gate/gate_block4_n12_q346.s83prog 5
+PAIR 0 6 7
+PAIR 1 1 2
+PAIR 2 2 5
+PAIR 3 2 6
+PAIR 4 1 6
+CASE gate_block2_n12_q012 12 3 NONE data/gate/gate_block2_n12_q012.s83prog 5
+PAIR 0 6 7
+PAIR 1 1 2
+PAIR 2 2 5
+PAIR 3 2 6
+PAIR 4 1 6
+CASE gate_block2_n12_q024 12 3 NONE data/gate/gate_block2_n12_q024.s83prog 5
+PAIR 0 6 7
+PAIR 1 1 2
+PAIR 2 2 5
+PAIR 3 2 6
+PAIR 4 1 6
+CASE gate_block2_n12_q346 12 3 NONE data/gate/gate_block2_n12_q346.s83prog 5
+PAIR 0 6 7
+PAIR 1 1 2
+PAIR 2 2 5
+PAIR 3 2 6
+PAIR 4 1 6
+CASE gate_diagonal_n12_q012 12 3 NONE data/gate/gate_diagonal_n12_q012.s83prog 5
+PAIR 0 6 7
+PAIR 1 1 2
+PAIR 2 2 5
+PAIR 3 2 6
+PAIR 4 1 6
+CASE gate_diagonal_n12_q024 12 3 NONE data/gate/gate_diagonal_n12_q024.s83prog 5
+PAIR 0 6 7
+PAIR 1 1 2
+PAIR 2 2 5
+PAIR 3 2 6
+PAIR 4 1 6
+CASE gate_diagonal_n12_q346 12 3 NONE data/gate/gate_diagonal_n12_q346.s83prog 5
+PAIR 0 6 7
+PAIR 1 1 2
+PAIR 2 2 5
+PAIR 3 2 6
+PAIR 4 1 6
+CASE gate_block4_n20_q012 20 3 NONE data/gate/gate_block4_n20_q012.s83prog 5
+PAIR 0 6 7
+PAIR 1 1 2
+PAIR 2 2 5
+PAIR 3 2 6
+PAIR 4 1 6
+CASE gate_block4_n20_q024 20 3 NONE data/gate/gate_block4_n20_q024.s83prog 5
+PAIR 0 6 7
+PAIR 1 1 2
+PAIR 2 2 5
+PAIR 3 2 6
+PAIR 4 1 6
+CASE gate_block4_n20_q346 20 3 NONE data/gate/gate_block4_n20_q346.s83prog 5
+PAIR 0 6 7
+PAIR 1 1 2
+PAIR 2 2 5
+PAIR 3 2 6
+PAIR 4 1 6
+CASE gate_block2_n20_q012 20 3 NONE data/gate/gate_block2_n20_q012.s83prog 5
+PAIR 0 6 7
+PAIR 1 1 2
+PAIR 2 2 5
+PAIR 3 2 6
+PAIR 4 1 6
+CASE gate_block2_n20_q024 20 3 NONE data/gate/gate_block2_n20_q024.s83prog 5
+PAIR 0 6 7
+PAIR 1 1 2
+PAIR 2 2 5
+PAIR 3 2 6
+PAIR 4 1 6
+CASE gate_block2_n20_q346 20 3 NONE data/gate/gate_block2_n20_q346.s83prog 5
+PAIR 0 6 7
+PAIR 1 1 2
+PAIR 2 2 5
+PAIR 3 2 6
+PAIR 4 1 6
+CASE gate_diagonal_n20_q012 20 3 NONE data/gate/gate_diagonal_n20_q012.s83prog 5
+PAIR 0 6 7
+PAIR 1 1 2
+PAIR 2 2 5
+PAIR 3 2 6
+PAIR 4 1 6
+CASE gate_diagonal_n20_q024 20 3 NONE data/gate/gate_diagonal_n20_q024.s83prog 5
+PAIR 0 6 7
+PAIR 1 1 2
+PAIR 2 2 5
+PAIR 3 2 6
+PAIR 4 1 6
+CASE gate_diagonal_n20_q346 20 3 NONE data/gate/gate_diagonal_n20_q346.s83prog 5
+PAIR 0 6 7
+PAIR 1 1 2
+PAIR 2 2 5
+PAIR 3 2 6
+PAIR 4 1 6

@@ -1,18 +1,11 @@
-"""Analyze Campaign S84:
-- S84-A: FP64 double-precision (SEW=64) accuracy, gate probes, and 23-circuit speedups on live K230
-- S84-B: 21-partition universal library (CoRVQ-Univ) .text size, 100% zero-compile hit rate, and speedups on 23 seen + 6 unseen fSim/rxy_cp circuits
-- S84-C: Mainstream open-source Google qsim (GCC 15 -O3 -march=rv64gcv, F=3 & unfused F=1) comparison on live K230
-- S84-D: VLEN-parametric CoRVQ-Span-Safe across VLEN = 128, 256, 512 in QEMU RVV 1.0
-"""
+"""K230 precision comparisons and QEMU vector-length checks."""
 import json
 import math
 import pathlib
 import random
 from collections import defaultdict
 
-ROOT = pathlib.Path(__file__).resolve().parents[1]
-BLD = ROOT / "build"
-RES = ROOT / "results"
+RES = pathlib.Path(__file__).resolve().parents[2] / "results/raw/s84"
 
 
 def gmean(vals):
@@ -201,15 +194,15 @@ def analyze_multi_vlen():
     return out
 
 
-def main():
-    build_sum = json.loads((BLD / "BUILD_SUMMARY.json").read_text())
+def analyze():
+    build_sum = json.loads((RES / "BUILD_SUMMARY.json").read_text(encoding="utf-8"))
 
     # Parse K230 Suite 1 (FP32 Univ + Unseen + GCC15 qsim)
-    m32, a32, o32 = parse_jsonl(RES / "boot1_fp32_univ_qsim_measure/raw.jsonl")
+    m32, a32, o32 = parse_jsonl(RES / "boot1_fp32_univ_qsim.jsonl")
     pm32 = compute_pair_metrics(o32)
 
     # Parse K230 Suite 2 (FP64 All)
-    m64, a64, o64 = parse_jsonl(RES / "boot1_fp64_all_measure/raw.jsonl")
+    m64, a64, o64 = parse_jsonl(RES / "boot1_fp64_all.jsonl")
     pm64 = compute_pair_metrics(o64)
 
     # Sham checks
@@ -325,26 +318,8 @@ def main():
         "s84_d_multi_vlen_qemu": analyze_multi_vlen(),
     }
 
-    (RES / "S84_SUMMARY.json").write_text(json.dumps(summary, indent=2) + "\n")
-    # Print compact digest
-    digest = {
-        "boot_id": summary["boot_id"],
-        "total_k230_observations": summary["total_k230_observations"],
-        "sham_controls": summary["sham_controls"],
-        "numerical_accuracy": summary["numerical_accuracy"],
-        "code_size_bytes": summary["code_size_bytes"],
-        "fp32_public_univ21_vs_m1": summary["s84_b_and_c_fp32_k230_speedups"]["public_14"]["univ21_over_m1"]["gmean_speedup"],
-        "fp32_public_span_safe_vs_m1": summary["s84_b_and_c_fp32_k230_speedups"]["public_14"]["span_safe_over_m1"]["gmean_speedup"],
-        "fp32_public_span_safe_vs_qsim_f3": summary["s84_b_and_c_fp32_k230_speedups"]["public_14"]["span_safe_over_gcc15_qsim_f3"]["gmean_speedup"],
-        "fp32_public_span_safe_vs_qsim_f1": summary["s84_b_and_c_fp32_k230_speedups"]["public_14"]["span_safe_over_gcc15_qsim_unfused_f1"]["gmean_speedup"],
-        "fp32_unseen_fsim_span_safe_vs_frozen137": summary["s84_b_and_c_fp32_k230_speedups"]["unseen_fsim_hubbard_3"]["span_safe_over_frozen_137_only"]["gmean_speedup"],
-        "fp32_unseen_fsim_span_safe_vs_m1": summary["s84_b_and_c_fp32_k230_speedups"]["unseen_fsim_hubbard_3"]["span_safe_over_m1"]["gmean_speedup"],
-        "fp64_public_span_safe_vs_m1": summary["s84_a_fp64_k230_speedups"]["public_14"]["span_safe_over_m1"]["gmean_speedup"],
-        "fp64_constructed_span_safe_vs_m1": summary["s84_a_fp64_k230_speedups"]["constructed_9"]["span_safe_over_m1"]["gmean_speedup"],
-        "fp64_public_span_safe_vs_qsim_f3": summary["s84_a_fp64_k230_speedups"]["public_14"]["span_safe_over_gcc15_qsim_f3"]["gmean_speedup"],
-    }
-    print(json.dumps(digest, indent=2))
+    return summary
 
 
 if __name__ == "__main__":
-    main()
+    print(json.dumps(analyze(), indent=2))

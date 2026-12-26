@@ -1,0 +1,181 @@
+S83PLANv1 36 10 3
+CASE grid_rotation_cz-n12-s202609210102 12 3 data/fresh/grid_rotation_cz-n12-s202609210102/input.qsim data/fresh/grid_rotation_cz-n12-s202609210102/f3.s83prog 4
+PAIR 0 6 7
+PAIR 1 1 6
+PAIR 2 2 6
+PAIR 3 1 2
+CASE grid_rotation_cz-n12-s202609210103 12 3 data/fresh/grid_rotation_cz-n12-s202609210103/input.qsim data/fresh/grid_rotation_cz-n12-s202609210103/f3.s83prog 4
+PAIR 0 6 7
+PAIR 1 1 6
+PAIR 2 2 6
+PAIR 3 1 2
+CASE grid_rotation_cz-n12-s202609210104 12 3 data/fresh/grid_rotation_cz-n12-s202609210104/input.qsim data/fresh/grid_rotation_cz-n12-s202609210104/f3.s83prog 4
+PAIR 0 6 7
+PAIR 1 1 6
+PAIR 2 2 6
+PAIR 3 1 2
+CASE grid_rotation_cz-n12-s202609210105 12 3 data/fresh/grid_rotation_cz-n12-s202609210105/input.qsim data/fresh/grid_rotation_cz-n12-s202609210105/f3.s83prog 4
+PAIR 0 6 7
+PAIR 1 1 6
+PAIR 2 2 6
+PAIR 3 1 2
+CASE grid_rotation_cz-n16-s202609210102 16 3 data/fresh/grid_rotation_cz-n16-s202609210102/input.qsim data/fresh/grid_rotation_cz-n16-s202609210102/f3.s83prog 4
+PAIR 0 6 7
+PAIR 1 1 6
+PAIR 2 2 6
+PAIR 3 1 2
+CASE grid_rotation_cz-n16-s202609210103 16 3 data/fresh/grid_rotation_cz-n16-s202609210103/input.qsim data/fresh/grid_rotation_cz-n16-s202609210103/f3.s83prog 4
+PAIR 0 6 7
+PAIR 1 1 6
+PAIR 2 2 6
+PAIR 3 1 2
+CASE grid_rotation_cz-n16-s202609210104 16 3 data/fresh/grid_rotation_cz-n16-s202609210104/input.qsim data/fresh/grid_rotation_cz-n16-s202609210104/f3.s83prog 4
+PAIR 0 6 7
+PAIR 1 1 6
+PAIR 2 2 6
+PAIR 3 1 2
+CASE grid_rotation_cz-n16-s202609210105 16 3 data/fresh/grid_rotation_cz-n16-s202609210105/input.qsim data/fresh/grid_rotation_cz-n16-s202609210105/f3.s83prog 4
+PAIR 0 6 7
+PAIR 1 1 6
+PAIR 2 2 6
+PAIR 3 1 2
+CASE grid_rotation_cz-n20-s202609210102 20 3 data/fresh/grid_rotation_cz-n20-s202609210102/input.qsim data/fresh/grid_rotation_cz-n20-s202609210102/f3.s83prog 4
+PAIR 0 6 7
+PAIR 1 1 6
+PAIR 2 2 6
+PAIR 3 1 2
+CASE grid_rotation_cz-n20-s202609210103 20 3 data/fresh/grid_rotation_cz-n20-s202609210103/input.qsim data/fresh/grid_rotation_cz-n20-s202609210103/f3.s83prog 4
+PAIR 0 6 7
+PAIR 1 1 6
+PAIR 2 2 6
+PAIR 3 1 2
+CASE grid_rotation_cz-n20-s202609210104 20 3 data/fresh/grid_rotation_cz-n20-s202609210104/input.qsim data/fresh/grid_rotation_cz-n20-s202609210104/f3.s83prog 4
+PAIR 0 6 7
+PAIR 1 1 6
+PAIR 2 2 6
+PAIR 3 1 2
+CASE grid_rotation_cz-n20-s202609210105 20 3 data/fresh/grid_rotation_cz-n20-s202609210105/input.qsim data/fresh/grid_rotation_cz-n20-s202609210105/f3.s83prog 4
+PAIR 0 6 7
+PAIR 1 1 6
+PAIR 2 2 6
+PAIR 3 1 2
+CASE random_3_regular_maxcut_qaoa_p4-n12-s202609210102 12 3 data/fresh/random_3_regular_maxcut_qaoa_p4-n12-s202609210102/input.qsim data/fresh/random_3_regular_maxcut_qaoa_p4-n12-s202609210102/f3.s83prog 4
+PAIR 0 6 7
+PAIR 1 1 6
+PAIR 2 2 6
+PAIR 3 1 2
+CASE random_3_regular_maxcut_qaoa_p4-n12-s202609210103 12 3 data/fresh/random_3_regular_maxcut_qaoa_p4-n12-s202609210103/input.qsim data/fresh/random_3_regular_maxcut_qaoa_p4-n12-s202609210103/f3.s83prog 4
+PAIR 0 6 7
+PAIR 1 1 6
+PAIR 2 2 6
+PAIR 3 1 2
+CASE random_3_regular_maxcut_qaoa_p4-n12-s202609210104 12 3 data/fresh/random_3_regular_maxcut_qaoa_p4-n12-s202609210104/input.qsim data/fresh/random_3_regular_maxcut_qaoa_p4-n12-s202609210104/f3.s83prog 4
+PAIR 0 6 7
+PAIR 1 1 6
+PAIR 2 2 6
+PAIR 3 1 2
+CASE random_3_regular_maxcut_qaoa_p4-n12-s202609210105 12 3 data/fresh/random_3_regular_maxcut_qaoa_p4-n12-s202609210105/input.qsim data/fresh/random_3_regular_maxcut_qaoa_p4-n12-s202609210105/f3.s83prog 4
+PAIR 0 6 7
+PAIR 1 1 6
+PAIR 2 2 6
+PAIR 3 1 2
+CASE random_3_regular_maxcut_qaoa_p4-n16-s202609210102 16 3 data/fresh/random_3_regular_maxcut_qaoa_p4-n16-s202609210102/input.qsim data/fresh/random_3_regular_maxcut_qaoa_p4-n16-s202609210102/f3.s83prog 4
+PAIR 0 6 7
+PAIR 1 1 6
+PAIR 2 2 6
+PAIR 3 1 2
+CASE random_3_regular_maxcut_qaoa_p4-n16-s202609210103 16 3 data/fresh/random_3_regular_maxcut_qaoa_p4-n16-s202609210103/input.qsim data/fresh/random_3_regular_maxcut_qaoa_p4-n16-s202609210103/f3.s83prog 4
+PAIR 0 6 7
+PAIR 1 1 6
+PAIR 2 2 6
+PAIR 3 1 2
+CASE random_3_regular_maxcut_qaoa_p4-n16-s202609210104 16 3 data/fresh/random_3_regular_maxcut_qaoa_p4-n16-s202609210104/input.qsim data/fresh/random_3_regular_maxcut_qaoa_p4-n16-s202609210104/f3.s83prog 4
+PAIR 0 6 7
+PAIR 1 1 6
+PAIR 2 2 6
+PAIR 3 1 2
+CASE random_3_regular_maxcut_qaoa_p4-n16-s202609210105 16 3 data/fresh/random_3_regular_maxcut_qaoa_p4-n16-s202609210105/input.qsim data/fresh/random_3_regular_maxcut_qaoa_p4-n16-s202609210105/f3.s83prog 4
+PAIR 0 6 7
+PAIR 1 1 6
+PAIR 2 2 6
+PAIR 3 1 2
+CASE random_3_regular_maxcut_qaoa_p4-n20-s202609210102 20 3 data/fresh/random_3_regular_maxcut_qaoa_p4-n20-s202609210102/input.qsim data/fresh/random_3_regular_maxcut_qaoa_p4-n20-s202609210102/f3.s83prog 4
+PAIR 0 6 7
+PAIR 1 1 6
+PAIR 2 2 6
+PAIR 3 1 2
+CASE random_3_regular_maxcut_qaoa_p4-n20-s202609210103 20 3 data/fresh/random_3_regular_maxcut_qaoa_p4-n20-s202609210103/input.qsim data/fresh/random_3_regular_maxcut_qaoa_p4-n20-s202609210103/f3.s83prog 4
+PAIR 0 6 7
+PAIR 1 1 6
+PAIR 2 2 6
+PAIR 3 1 2
+CASE random_3_regular_maxcut_qaoa_p4-n20-s202609210104 20 3 data/fresh/random_3_regular_maxcut_qaoa_p4-n20-s202609210104/input.qsim data/fresh/random_3_regular_maxcut_qaoa_p4-n20-s202609210104/f3.s83prog 4
+PAIR 0 6 7
+PAIR 1 1 6
+PAIR 2 2 6
+PAIR 3 1 2
+CASE random_3_regular_maxcut_qaoa_p4-n20-s202609210105 20 3 data/fresh/random_3_regular_maxcut_qaoa_p4-n20-s202609210105/input.qsim data/fresh/random_3_regular_maxcut_qaoa_p4-n20-s202609210105/f3.s83prog 4
+PAIR 0 6 7
+PAIR 1 1 6
+PAIR 2 2 6
+PAIR 3 1 2
+CASE random_pair_rotation_cz-n12-s202609210102 12 3 data/fresh/random_pair_rotation_cz-n12-s202609210102/input.qsim data/fresh/random_pair_rotation_cz-n12-s202609210102/f3.s83prog 4
+PAIR 0 6 7
+PAIR 1 1 6
+PAIR 2 2 6
+PAIR 3 1 2
+CASE random_pair_rotation_cz-n12-s202609210103 12 3 data/fresh/random_pair_rotation_cz-n12-s202609210103/input.qsim data/fresh/random_pair_rotation_cz-n12-s202609210103/f3.s83prog 4
+PAIR 0 6 7
+PAIR 1 1 6
+PAIR 2 2 6
+PAIR 3 1 2
+CASE random_pair_rotation_cz-n12-s202609210104 12 3 data/fresh/random_pair_rotation_cz-n12-s202609210104/input.qsim data/fresh/random_pair_rotation_cz-n12-s202609210104/f3.s83prog 4
+PAIR 0 6 7
+PAIR 1 1 6
+PAIR 2 2 6
+PAIR 3 1 2
+CASE random_pair_rotation_cz-n12-s202609210105 12 3 data/fresh/random_pair_rotation_cz-n12-s202609210105/input.qsim data/fresh/random_pair_rotation_cz-n12-s202609210105/f3.s83prog 4
+PAIR 0 6 7
+PAIR 1 1 6
+PAIR 2 2 6
+PAIR 3 1 2
+CASE random_pair_rotation_cz-n16-s202609210102 16 3 data/fresh/random_pair_rotation_cz-n16-s202609210102/input.qsim data/fresh/random_pair_rotation_cz-n16-s202609210102/f3.s83prog 4
+PAIR 0 6 7
+PAIR 1 1 6
+PAIR 2 2 6
+PAIR 3 1 2
+CASE random_pair_rotation_cz-n16-s202609210103 16 3 data/fresh/random_pair_rotation_cz-n16-s202609210103/input.qsim data/fresh/random_pair_rotation_cz-n16-s202609210103/f3.s83prog 4
+PAIR 0 6 7
+PAIR 1 1 6
+PAIR 2 2 6
+PAIR 3 1 2
+CASE random_pair_rotation_cz-n16-s202609210104 16 3 data/fresh/random_pair_rotation_cz-n16-s202609210104/input.qsim data/fresh/random_pair_rotation_cz-n16-s202609210104/f3.s83prog 4
+PAIR 0 6 7
+PAIR 1 1 6
+PAIR 2 2 6
+PAIR 3 1 2
+CASE random_pair_rotation_cz-n16-s202609210105 16 3 data/fresh/random_pair_rotation_cz-n16-s202609210105/input.qsim data/fresh/random_pair_rotation_cz-n16-s202609210105/f3.s83prog 4
+PAIR 0 6 7
+PAIR 1 1 6
+PAIR 2 2 6
+PAIR 3 1 2
+CASE random_pair_rotation_cz-n20-s202609210102 20 3 data/fresh/random_pair_rotation_cz-n20-s202609210102/input.qsim data/fresh/random_pair_rotation_cz-n20-s202609210102/f3.s83prog 4
+PAIR 0 6 7
+PAIR 1 1 6
+PAIR 2 2 6
+PAIR 3 1 2
+CASE random_pair_rotation_cz-n20-s202609210103 20 3 data/fresh/random_pair_rotation_cz-n20-s202609210103/input.qsim data/fresh/random_pair_rotation_cz-n20-s202609210103/f3.s83prog 4
+PAIR 0 6 7
+PAIR 1 1 6
+PAIR 2 2 6
+PAIR 3 1 2
+CASE random_pair_rotation_cz-n20-s202609210104 20 3 data/fresh/random_pair_rotation_cz-n20-s202609210104/input.qsim data/fresh/random_pair_rotation_cz-n20-s202609210104/f3.s83prog 4
+PAIR 0 6 7
+PAIR 1 1 6
+PAIR 2 2 6
+PAIR 3 1 2
+CASE random_pair_rotation_cz-n20-s202609210105 20 3 data/fresh/random_pair_rotation_cz-n20-s202609210105/input.qsim data/fresh/random_pair_rotation_cz-n20-s202609210105/f3.s83prog 4
+PAIR 0 6 7
+PAIR 1 1 6
+PAIR 2 2 6
+PAIR 3 1 2

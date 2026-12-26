@@ -20,3 +20,7 @@ __pycache__/
 !/results/static_audits/compiled_objects/s84_exact_fp64.o
 !/results/static_audits/compiled_objects/s84_univ_fp32.o
 !/results/static_audits/compiled_objects/s84_univ_fp64.o
+
+# CAST kernels linked by the two board studies
+!/experiments/s83_k230/libcast_s83.a
+!/experiments/s85_rv2/libcast256_s85.a

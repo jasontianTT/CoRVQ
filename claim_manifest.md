@@ -15,7 +15,7 @@ For a timing speedup, divide baseline time by CoRVQ time. A value below one favo
 | FP32 | 1.25× | 1.22× |
 | FP64 | 1.18× | 1.16× |
 
-[check_public_results.py](correctness/check_public_results.py) recomputes the K230 FP32 means from the rounded per-circuit ratios in [S83](results/S83_k230_3boot_summary.json). The three boot means are 1.2536, 1.2552 and 1.2524. The original public-circuit timing blocks for those boots are outside this release. The K230 interval [1.18, 1.33] in [the plotting script](figures_and_tables/scripts/make_s111_figs_4_to_7.py) resamples the 14 circuit summaries 4,000 times.
+The [S83 analysis](experiments/s83_k230/analyze_s83.py) rebuilds the K230 FP32 ratios from the [paired timings for all three boots](results/raw/s83/). [check_public_results.py](correctness/check_public_results.py) separately checks the rounded per-circuit ratios in [S83](results/S83_k230_3boot_summary.json). The three boot means are 1.2536, 1.2552 and 1.2524. The K230 interval [1.18, 1.33] in [the plotting script](figures_and_tables/scripts/make_s111_figs_4_to_7.py) resamples the 14 circuit summaries 4,000 times.
 
 On K230 FP32 the indexed, universal and Span-Safe variants give 1.13×, 1.18× and 1.25× against the same M1 baseline. These are separate comparisons. See [S83](results/S83_k230_3boot_summary.json), [S84](results/S84_k230_fp64_univ_summary.json) and [RV2 per-circuit results](results/S85_rv2_summary.json). The RV2 FP64 check uses [timing blocks](results/plotting_data/rv2_fp64_1t_raw.jsonl) for 1, 4 and 8 threads despite the historical filename.
 
@@ -28,7 +28,7 @@ For the same 14 circuits at one thread, qsim time divided by Span-Safe time is 3
 | K230, 1 thread | 0.97× [0.82, 1.15] | 1.05× [0.89, 1.23] |
 | RV2, 1 thread | 1.20× [1.04, 1.41] | 1.25× [1.08, 1.47] |
 
-On K230 the point estimate favors adapted CAST for execution alone. Including the initial pack and final unpack reverses the ordering. Both 95% intervals include one. [S83](results/S83_k230_3boot_summary.json) supplies the K230 ratios. [S85](results/S85_rv2_summary.json) supplies the RV2 intervals. [Adaptation coverage](results/static_audits/circuit_adaptation_coverage_59circuits.json) counts rewritten occurrences among eligible operators, with 1,454 of 2,002 on the public set.
+On K230 the point estimate favors adapted CAST for execution alone. Including the initial pack and final unpack reverses the ordering. Both 95% intervals include one. [S83](results/S83_k230_3boot_summary.json) supplies the K230 ratios. [S85](results/S85_rv2_summary.json) supplies the RV2 intervals. The [run notes](BUILD.md#recorded-runs) identify the interrupted VQE-8 check and the source of its timings. [Adaptation coverage](results/static_audits/circuit_adaptation_coverage_59circuits.json) counts rewritten occurrences among eligible operators, with 1,454 of 2,002 on the public set.
 
 ### C-07 and C-08 · Circuit structure
 
@@ -36,7 +36,7 @@ On K230 the point estimate favors adapted CAST for execution alone. Including th
 
 The separate six-circuit comparison covers three Hubbard fSim and three rxy+cp inputs. The single-thread FP32 speedups over M1 are 1.44–1.51× and 1.24–1.29× respectively. See the unseen groups in [S84](results/S84_k230_fp64_univ_summary.json) and [S85](results/S85_rv2_headline_tables.json).
 
-## Studies with board logs
+## Fusion, parameter updates and concurrent jobs
 
 ### C-09 · Fusion policy and reuse
 
@@ -80,10 +80,10 @@ The [IR scan](correctness/audit_cast_b2_ir_100steps.py) compares 228 [CAST modul
 
 ### C-12 · Numerical checks and timing controls
 
-The [QEMU summary](results/QEMU_multi_vlen_and_static_summary.json) reports 855 admissions across three vector lengths. The fusion logs record 435 FP32 reference comparisons and 410 FP64 comparisons. Five larger K230 inputs lack FP64 comparisons across five policies.
+The [QEMU analysis](experiments/s84_fp64_and_vlen/summarize_qemu_multi_vlen.py) reconstructs [855 admissions](results/QEMU_multi_vlen_and_static_summary.json) from six [verification logs](results/raw/s84/) across three vector lengths. The fusion logs record 435 FP32 reference comparisons and 410 FP64 comparisons. Five larger K230 inputs lack FP64 comparisons across five policies.
 
-Same-path timing checks use `abs(log(ratio)) <= 0.02`. All observations remain in the summaries. Agreement with the stored results includes the failed controls.
+S83 accepts same-path ratios in `[0.98, 1.02]`. S84, S85 and S86 use `abs(log(ratio)) <= 0.02`. Replay retains observations outside these ranges. S98A reports the repeated baseline separately.
 
-- K230 reports 227/228 in [S83](results/S83_k230_3boot_summary.json) and 28/29 for each precision in [S84](results/S84_k230_fp64_univ_summary.json).
+- K230 reports 227/228 in [S83](results/S83_k230_3boot_summary.json) and 28/29 for each precision in [S84](results/S84_k230_fp64_univ_summary.json). The S83 exception is DNN-8 on boot 1 (1.0373).
 - [RV2 FP32](results/S85_rv2_summary.json) reports 52/52 at each of 1, 2 and 4 threads, and 48/52 at 8 threads. The four exceptions involve Ising-10, SAT-11 and VQE-8. See `sham_controls_fp32_by_threads`.
 - RV2 FP64 uses the median of ten block ratios for six gate probes and the geometric mean for 23 circuits. [Replay](correctness/check_public_results.py) finds 28/29 at 1 thread, 29/29 at 4 threads and 28/29 at 8 threads. The exceptions are `gate_block4_n20_q024` (1.04453, 1 thread) and `sat_n11--sat_n11` (0.95177, 8 threads).

@@ -1,0 +1,18 @@
+{
+  "cast256_lib_text_bytes": 4562736,
+  "univ_fp32_text_bytes": 70502,
+  "univ_fp64_text_bytes": 70670,
+  "rv2_elf_bytes": 11606992,
+  "bundle_tar_xz_bytes": 2404504,
+  "bundle_sha256": "9b6b796a6783314e4c04370fa784e307fcfe8d0d339b0bbf7ee25d033ea67973",
+  "qemu256_smoke": {
+    "fp32": {
+      "admissions": 100,
+      "worst_err": 3.948807716369629e-06
+    },
+    "fp64": {
+      "admissions": 66,
+      "worst_err": 1.4988010832439613e-15
+    }
+  }
+}
