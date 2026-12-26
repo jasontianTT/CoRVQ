@@ -2,14 +2,18 @@
 import json
 import pathlib
 import statistics
+import sys
 from collections import defaultdict
 
 HERE = pathlib.Path(__file__).resolve().parent
-RES = HERE / "results"
+ART_ROOT = HERE.parents[1]
+RES = ART_ROOT / "results"
 
 
 def main():
-    p = RES / "rv2_s98c_raw.jsonl"
+    p = RES / "raw/rv2_s98c_live_multijob.jsonl"
+    if not p.exists():
+        raise FileNotFoundError(f"Missing S98C raw JSONL: {p}")
     recs = [json.loads(l) for l in p.read_text().splitlines() if l.strip() and '"s98c-multijob"' in l]
     by_cc = defaultdict(list)
     for r in recs:
@@ -38,8 +42,14 @@ def main():
             }
             row.append(f"{cfg}: {tps:6.1f} c/s ({gain:4.2f}x, lat={lat:6.1f}ms)")
         print(f"  {cid:15s} | " + " | ".join(row))
-    (RES / "S98C_SUMMARY.json").write_text(json.dumps(summary, indent=2) + "\n")
-    print(f"Saved {RES / 'S98C_SUMMARY.json'}")
+    archived = RES / "S98C_multijob_summary.json"
+    if "--write" in sys.argv:
+        archived.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+        print(f"Wrote {archived}")
+    else:
+        ref = json.loads(archived.read_text(encoding="utf-8"))
+        assert ref == json.loads(json.dumps(summary)), "Recomputed S98C summary differs from archived S98C_multijob_summary.json!"
+        print(f"VERIFIED: Recomputed S98C 8-core summary matches {archived.name} 100%.")
 
 
 if __name__ == "__main__":

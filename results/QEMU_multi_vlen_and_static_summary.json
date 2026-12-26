@@ -325,7 +325,7 @@
     "vsseg2e64": 1
   },
   "k230_bundle_ready": {
-    "path": "E:\\PT-RVV\\RVV\\pathtune-rvv\\segq\\research\\20260918-contribution-r11\\extensions\\20261122-k230-fgcs-s84-fp64-universal-qsim-vlen\\build\\s84_bundle.tar.xz",
+    "path": "archive/20260918-contribution-r11\\extensions\\20261122-k230-fgcs-s84-fp64-universal-qsim-vlen\\build\\s84_bundle.tar.xz",
     "bytes": 1812952,
     "sha256": "126e08822970284546535eec875414a8b34a9fb0097400a27b5e17aade3b0f83"
   },

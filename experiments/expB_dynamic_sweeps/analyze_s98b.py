@@ -1,9 +1,11 @@
 """Analyze Campaign S98-B (100-Step Dynamic Parameter Sweep: B1 const vs B2 upstream CAST runtime vs B3 CoRVQ re-prepare vs B4 CoRVQ guarded cache)."""
 import json
 import pathlib
+import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
-RES = HERE / "results"
+ART_ROOT = HERE.parents[1]
+RES = ART_ROOT / "results"
 
 
 def analyze_board(jsonl_path: pathlib.Path, host_compile: dict, brd_key: str, vlen_key: str):
@@ -103,14 +105,27 @@ def analyze_board(jsonl_path: pathlib.Path, host_compile: dict, brd_key: str, vl
 
 
 def main():
-    hc = json.loads((RES / "S98B_HOST_COMPILE.json").read_text())
+    hc_path = RES / "S98B_host_compile.json"
+    if not hc_path.exists():
+        raise FileNotFoundError(f"Missing host compile summary: {hc_path}")
+    hc = json.loads(hc_path.read_text(encoding="utf-8"))
     summary = {}
-    for brd, fn, vk in [("k230_vlen128", "k230_s98b_raw.jsonl", "w128"), ("rv2_vlen256", "rv2_s98b_raw.jsonl", "w256")]:
-        p = RES / fn
-        if p.exists():
-            summary[brd] = analyze_board(p, hc, brd, vk)
-    (RES / "S98B_SUMMARY.json").write_text(json.dumps(summary, indent=2) + "\n")
-    print(f"\nSaved {RES / 'S98B_SUMMARY.json'}")
+    inputs = [
+        ("k230_vlen128", RES / "raw/k230_s98b_live_100steps.jsonl", "w128"),
+        ("rv2_vlen256", RES / "raw/rv2_s98b_live_100steps.jsonl", "w256"),
+    ]
+    for brd, p, vk in inputs:
+        if not p.exists():
+            raise FileNotFoundError(f"Missing S98B raw JSONL for {brd}: {p}")
+        summary[brd] = analyze_board(p, hc, brd, vk)
+    archived = RES / "S98B_dynamic_summary.json"
+    if "--write" in sys.argv:
+        archived.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+        print(f"\nWrote {archived}")
+    else:
+        ref = json.loads(archived.read_text(encoding="utf-8"))
+        assert ref == json.loads(json.dumps(summary)), "Recomputed S98B summary differs from archived S98B_dynamic_summary.json!"
+        print(f"\nVERIFIED: Recomputed S98B 100-step summary matches {archived.name} 100%.")
 
 
 if __name__ == "__main__":

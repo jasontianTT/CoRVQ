@@ -1,0 +1,67 @@
+{
+  "corvq_objects": {
+    "s84_exact_fp32.o": {
+      "description": "137-class exact 3Q (FP32)",
+      "sha256": "e2c07fea2ed1e14c938e8b96ef5b3a50dbceba180f71b1dde5f988c0b7d53790",
+      "kernel_functions": 605,
+      "rvv_instructions": 56307,
+      "spill_functions": 0
+    },
+    "s84_exact_fp64.o": {
+      "description": "137-class exact 3Q (FP64)",
+      "sha256": "d4cb86ae26822f6c0cd202515638c9ea2dd70df87b201af9ddda522e08ddb4cb",
+      "kernel_functions": 605,
+      "rvv_instructions": 56581,
+      "spill_functions": 0
+    },
+    "s84_univ_fp32.o": {
+      "description": "21-partition universal 3Q (FP32)",
+      "sha256": "4dbaf55450a1285d449faa45e5ca9e63fd8ca3fff0b6fb56eb988f97b74aeeb8",
+      "kernel_functions": 89,
+      "rvv_instructions": 11123,
+      "spill_functions": 0
+    },
+    "s84_univ_fp64.o": {
+      "description": "21-partition universal 3Q (FP64)",
+      "sha256": "04fcf3dbc91a6323d74d6255f43eab52214a048db6970725771b2c1aa64e5394",
+      "kernel_functions": 89,
+      "rvv_instructions": 11165,
+      "spill_functions": 0
+    },
+    "s84_dense_fp64.o": {
+      "description": "supported h<=3 dense (FP64)",
+      "sha256": "6a804a97faee5097658e3937fdd6580fae5e69707ce50658c2b543d02d28e018",
+      "kernel_functions": 12,
+      "rvv_instructions": 1589,
+      "spill_functions": 0
+    },
+    "k230_s86_univ4q_fp32.o": {
+      "description": "64-partition k<=4 4Q (FP32)",
+      "sha256": "80c78fd1295bdc6bc69a609f2e5a95024347339f1acd49ed27b85701de986521",
+      "kernel_functions": 265,
+      "rvv_instructions": 57097,
+      "spill_functions": 0
+    },
+    "k230_s86_univ4q_fp64.o": {
+      "description": "64-partition k<=4 4Q (FP64)",
+      "sha256": "60a65e5f02865795c1177c53187078e528c96e667b9fbab129142774d6bd69a0",
+      "kernel_functions": 265,
+      "rvv_instructions": 57225,
+      "spill_functions": 0
+    }
+  },
+  "totals": {
+    "corvq_kernel_functions": 1930,
+    "corvq_rvv_instructions": 251087,
+    "corvq_vector_spill_functions": 0,
+    "corvq_vector_spill_instructions": 0
+  },
+  "positive_control": {
+    "object": "qsim_baselines.o",
+    "description": "GCC 15 qsim baseline control",
+    "sha256": "54f48dd9ed3855a2c88fa5bcbd814561db35f346e2228e5611c6ffad45451286",
+    "functions_scanned": 9,
+    "spill_functions_detected": 3,
+    "total_spill_instructions": 36
+  }
+}

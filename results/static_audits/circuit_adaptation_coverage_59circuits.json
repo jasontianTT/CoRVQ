@@ -1,0 +1,1164 @@
+{
+  "updated_utc": "2026-10-11T05:57:40.168607+00:00",
+  "build": "20261011-k230-neighbor-r18/circuit-build-20261011T053525Z/BUILD.json",
+  "build_sha256": "8696750b6574da5dfef7b3da1dbb34fa1a9e323e8619404469a5ca5e3ecb4dc4",
+  "unit": "Fused operator occurrences in each fixed full circuit; not elapsed-time fractions",
+  "physical_performance_evidence": false,
+  "scope": "Four-lane adaptation of supported normally optimized constant CAST IR; all other operators retain their unchanged original optimized objects",
+  "cohorts": {
+    "public": {
+      "circuit_denominator": 14,
+      "total_occurrences": 2180,
+      "eligible_occurrences": 2002,
+      "adapted_occurrences": 1454,
+      "eligible_fallback_occurrences": 548,
+      "adapted_fraction_of_all_occurrences": 0.6669724770642201,
+      "adapted_fraction_of_eligible_occurrences": 0.7262737262737263,
+      "zero_adapted_circuits": [
+        "dnn_n16--dnn_n16",
+        "dnn_n8--dnn_n8"
+      ],
+      "eligible_fallback_occurrences_by_reason": {
+        "arithmetic vector width is not four": 96,
+        "missing primary packed load alignment": 435,
+        "final stores do not exactly cover the original task": 11,
+        "normal CAST eliminated loop; unchanged optimized fallback": 6
+      }
+    },
+    "fresh": {
+      "circuit_denominator": 9,
+      "total_occurrences": 419,
+      "eligible_occurrences": 115,
+      "adapted_occurrences": 102,
+      "eligible_fallback_occurrences": 13,
+      "adapted_fraction_of_all_occurrences": 0.24343675417661098,
+      "adapted_fraction_of_eligible_occurrences": 0.8869565217391304,
+      "zero_adapted_circuits": [],
+      "eligible_fallback_occurrences_by_reason": {
+        "final stores do not exactly cover the original task": 10,
+        "arithmetic vector width is not four": 3
+      }
+    }
+  },
+  "cases": [
+    {
+      "cohort": "public",
+      "id": "bigadder_n18--bigadder_n18",
+      "total_occurrences": 19,
+      "eligible_occurrences": 8,
+      "adapted_occurrences": 8,
+      "eligible_fallback_occurrences": 0,
+      "zero_adapted_coverage": false
+    },
+    {
+      "cohort": "public",
+      "id": "bv_n14--bv_n14",
+      "total_occurrences": 7,
+      "eligible_occurrences": 6,
+      "adapted_occurrences": 1,
+      "eligible_fallback_occurrences": 5,
+      "zero_adapted_coverage": false
+    },
+    {
+      "cohort": "public",
+      "id": "bv_n19--bv_n19",
+      "total_occurrences": 9,
+      "eligible_occurrences": 9,
+      "adapted_occurrences": 1,
+      "eligible_fallback_occurrences": 8,
+      "zero_adapted_coverage": false
+    },
+    {
+      "cohort": "public",
+      "id": "dnn_n16--dnn_n16",
+      "total_occurrences": 25,
+      "eligible_occurrences": 0,
+      "adapted_occurrences": 0,
+      "eligible_fallback_occurrences": 0,
+      "zero_adapted_coverage": true
+    },
+    {
+      "cohort": "public",
+      "id": "gcm_n13--gcm_h6",
+      "total_occurrences": 33,
+      "eligible_occurrences": 31,
+      "adapted_occurrences": 31,
+      "eligible_fallback_occurrences": 0,
+      "zero_adapted_coverage": false
+    },
+    {
+      "cohort": "public",
+      "id": "multiplier_n15--multiplier_n15",
+      "total_occurrences": 48,
+      "eligible_occurrences": 47,
+      "adapted_occurrences": 47,
+      "eligible_fallback_occurrences": 0,
+      "zero_adapted_coverage": false
+    },
+    {
+      "cohort": "public",
+      "id": "multiply_n13--multiply_n13",
+      "total_occurrences": 8,
+      "eligible_occurrences": 8,
+      "adapted_occurrences": 6,
+      "eligible_fallback_occurrences": 2,
+      "zero_adapted_coverage": false
+    },
+    {
+      "cohort": "public",
+      "id": "qft_n18--qft_n18",
+      "total_occurrences": 73,
+      "eligible_occurrences": 71,
+      "adapted_occurrences": 22,
+      "eligible_fallback_occurrences": 49,
+      "zero_adapted_coverage": false
+    },
+    {
+      "cohort": "public",
+      "id": "qram_n20--qram_n20",
+      "total_occurrences": 22,
+      "eligible_occurrences": 22,
+      "adapted_occurrences": 22,
+      "eligible_fallback_occurrences": 0,
+      "zero_adapted_coverage": false
+    },
+    {
+      "cohort": "public",
+      "id": "sat_n11--sat_n11",
+      "total_occurrences": 37,
+      "eligible_occurrences": 28,
+      "adapted_occurrences": 28,
+      "eligible_fallback_occurrences": 0,
+      "zero_adapted_coverage": false
+    },
+    {
+      "cohort": "public",
+      "id": "adder_n10--adder_n10",
+      "total_occurrences": 9,
+      "eligible_occurrences": 4,
+      "adapted_occurrences": 4,
+      "eligible_fallback_occurrences": 0,
+      "zero_adapted_coverage": false
+    },
+    {
+      "cohort": "public",
+      "id": "dnn_n8--dnn_n8",
+      "total_occurrences": 13,
+      "eligible_occurrences": 0,
+      "adapted_occurrences": 0,
+      "eligible_fallback_occurrences": 0,
+      "zero_adapted_coverage": true
+    },
+    {
+      "cohort": "public",
+      "id": "ising_n10--ising_n10",
+      "total_occurrences": 21,
+      "eligible_occurrences": 13,
+      "adapted_occurrences": 13,
+      "eligible_fallback_occurrences": 0,
+      "zero_adapted_coverage": false
+    },
+    {
+      "cohort": "public",
+      "id": "vqe_uccsd_n8--vqe_uccsd_n8",
+      "total_occurrences": 1856,
+      "eligible_occurrences": 1755,
+      "adapted_occurrences": 1271,
+      "eligible_fallback_occurrences": 484,
+      "zero_adapted_coverage": false
+    },
+    {
+      "cohort": "fresh",
+      "id": "random_pair_rotation_cz-n12-s202609210101",
+      "total_occurrences": 37,
+      "eligible_occurrences": 2,
+      "adapted_occurrences": 2,
+      "eligible_fallback_occurrences": 0,
+      "zero_adapted_coverage": false
+    },
+    {
+      "cohort": "fresh",
+      "id": "random_pair_rotation_cz-n16-s202609210101",
+      "total_occurrences": 48,
+      "eligible_occurrences": 4,
+      "adapted_occurrences": 4,
+      "eligible_fallback_occurrences": 0,
+      "zero_adapted_coverage": false
+    },
+    {
+      "cohort": "fresh",
+      "id": "random_pair_rotation_cz-n20-s202609210101",
+      "total_occurrences": 60,
+      "eligible_occurrences": 2,
+      "adapted_occurrences": 2,
+      "eligible_fallback_occurrences": 0,
+      "zero_adapted_coverage": false
+    },
+    {
+      "cohort": "fresh",
+      "id": "grid_rotation_cz-n12-s202609210101",
+      "total_occurrences": 28,
+      "eligible_occurrences": 2,
+      "adapted_occurrences": 2,
+      "eligible_fallback_occurrences": 0,
+      "zero_adapted_coverage": false
+    },
+    {
+      "cohort": "fresh",
+      "id": "grid_rotation_cz-n16-s202609210101",
+      "total_occurrences": 41,
+      "eligible_occurrences": 2,
+      "adapted_occurrences": 2,
+      "eligible_fallback_occurrences": 0,
+      "zero_adapted_coverage": false
+    },
+    {
+      "cohort": "fresh",
+      "id": "grid_rotation_cz-n20-s202609210101",
+      "total_occurrences": 49,
+      "eligible_occurrences": 4,
+      "adapted_occurrences": 4,
+      "eligible_fallback_occurrences": 0,
+      "zero_adapted_coverage": false
+    },
+    {
+      "cohort": "fresh",
+      "id": "random_3_regular_maxcut_qaoa_p4-n12-s202609210101",
+      "total_occurrences": 37,
+      "eligible_occurrences": 28,
+      "adapted_occurrences": 27,
+      "eligible_fallback_occurrences": 1,
+      "zero_adapted_coverage": false
+    },
+    {
+      "cohort": "fresh",
+      "id": "random_3_regular_maxcut_qaoa_p4-n16-s202609210101",
+      "total_occurrences": 53,
+      "eligible_occurrences": 30,
+      "adapted_occurrences": 25,
+      "eligible_fallback_occurrences": 5,
+      "zero_adapted_coverage": false
+    },
+    {
+      "cohort": "fresh",
+      "id": "random_3_regular_maxcut_qaoa_p4-n20-s202609210101",
+      "total_occurrences": 66,
+      "eligible_occurrences": 41,
+      "adapted_occurrences": 34,
+      "eligible_fallback_occurrences": 7,
+      "zero_adapted_coverage": false
+    }
+  ],
+  "eligible_fallbacks": [
+    {
+      "cohort": "public",
+      "id": "bv_n14--bv_n14",
+      "operator_id": 1,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "bv_n14--bv_n14",
+      "operator_id": 2,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "bv_n14--bv_n14",
+      "operator_id": 3,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "bv_n14--bv_n14",
+      "operator_id": 4,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "bv_n14--bv_n14",
+      "operator_id": 5,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "bv_n19--bv_n19",
+      "operator_id": 1,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "bv_n19--bv_n19",
+      "operator_id": 2,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "bv_n19--bv_n19",
+      "operator_id": 3,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "bv_n19--bv_n19",
+      "operator_id": 4,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "bv_n19--bv_n19",
+      "operator_id": 5,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "bv_n19--bv_n19",
+      "operator_id": 6,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "bv_n19--bv_n19",
+      "operator_id": 7,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "bv_n19--bv_n19",
+      "operator_id": 8,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "multiply_n13--multiply_n13",
+      "operator_id": 6,
+      "occurrences": 1,
+      "reason": "missing primary packed load alignment"
+    },
+    {
+      "cohort": "public",
+      "id": "multiply_n13--multiply_n13",
+      "operator_id": 7,
+      "occurrences": 1,
+      "reason": "missing primary packed load alignment"
+    },
+    {
+      "cohort": "public",
+      "id": "qft_n18--qft_n18",
+      "operator_id": 6,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "qft_n18--qft_n18",
+      "operator_id": 7,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "qft_n18--qft_n18",
+      "operator_id": 11,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "qft_n18--qft_n18",
+      "operator_id": 12,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "qft_n18--qft_n18",
+      "operator_id": 13,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "qft_n18--qft_n18",
+      "operator_id": 14,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "qft_n18--qft_n18",
+      "operator_id": 18,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "qft_n18--qft_n18",
+      "operator_id": 19,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "qft_n18--qft_n18",
+      "operator_id": 20,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "qft_n18--qft_n18",
+      "operator_id": 21,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "qft_n18--qft_n18",
+      "operator_id": 22,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "qft_n18--qft_n18",
+      "operator_id": 23,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "qft_n18--qft_n18",
+      "operator_id": 27,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "qft_n18--qft_n18",
+      "operator_id": 28,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "qft_n18--qft_n18",
+      "operator_id": 29,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "qft_n18--qft_n18",
+      "operator_id": 30,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "qft_n18--qft_n18",
+      "operator_id": 31,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "qft_n18--qft_n18",
+      "operator_id": 32,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "qft_n18--qft_n18",
+      "operator_id": 33,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "qft_n18--qft_n18",
+      "operator_id": 34,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "qft_n18--qft_n18",
+      "operator_id": 38,
+      "occurrences": 1,
+      "reason": "final stores do not exactly cover the original task"
+    },
+    {
+      "cohort": "public",
+      "id": "qft_n18--qft_n18",
+      "operator_id": 39,
+      "occurrences": 1,
+      "reason": "final stores do not exactly cover the original task"
+    },
+    {
+      "cohort": "public",
+      "id": "qft_n18--qft_n18",
+      "operator_id": 40,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "qft_n18--qft_n18",
+      "operator_id": 41,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "qft_n18--qft_n18",
+      "operator_id": 42,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "qft_n18--qft_n18",
+      "operator_id": 43,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "qft_n18--qft_n18",
+      "operator_id": 44,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "qft_n18--qft_n18",
+      "operator_id": 45,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "qft_n18--qft_n18",
+      "operator_id": 46,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "qft_n18--qft_n18",
+      "operator_id": 47,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "qft_n18--qft_n18",
+      "operator_id": 51,
+      "occurrences": 1,
+      "reason": "final stores do not exactly cover the original task"
+    },
+    {
+      "cohort": "public",
+      "id": "qft_n18--qft_n18",
+      "operator_id": 52,
+      "occurrences": 1,
+      "reason": "final stores do not exactly cover the original task"
+    },
+    {
+      "cohort": "public",
+      "id": "qft_n18--qft_n18",
+      "operator_id": 53,
+      "occurrences": 1,
+      "reason": "final stores do not exactly cover the original task"
+    },
+    {
+      "cohort": "public",
+      "id": "qft_n18--qft_n18",
+      "operator_id": 54,
+      "occurrences": 1,
+      "reason": "final stores do not exactly cover the original task"
+    },
+    {
+      "cohort": "public",
+      "id": "qft_n18--qft_n18",
+      "operator_id": 55,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "qft_n18--qft_n18",
+      "operator_id": 56,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "qft_n18--qft_n18",
+      "operator_id": 57,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "qft_n18--qft_n18",
+      "operator_id": 58,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "qft_n18--qft_n18",
+      "operator_id": 59,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "qft_n18--qft_n18",
+      "operator_id": 60,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "qft_n18--qft_n18",
+      "operator_id": 61,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "qft_n18--qft_n18",
+      "operator_id": 62,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "qft_n18--qft_n18",
+      "operator_id": 65,
+      "occurrences": 1,
+      "reason": "final stores do not exactly cover the original task"
+    },
+    {
+      "cohort": "public",
+      "id": "qft_n18--qft_n18",
+      "operator_id": 66,
+      "occurrences": 1,
+      "reason": "final stores do not exactly cover the original task"
+    },
+    {
+      "cohort": "public",
+      "id": "qft_n18--qft_n18",
+      "operator_id": 67,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "qft_n18--qft_n18",
+      "operator_id": 68,
+      "occurrences": 1,
+      "reason": "final stores do not exactly cover the original task"
+    },
+    {
+      "cohort": "public",
+      "id": "qft_n18--qft_n18",
+      "operator_id": 69,
+      "occurrences": 1,
+      "reason": "final stores do not exactly cover the original task"
+    },
+    {
+      "cohort": "public",
+      "id": "qft_n18--qft_n18",
+      "operator_id": 70,
+      "occurrences": 1,
+      "reason": "final stores do not exactly cover the original task"
+    },
+    {
+      "cohort": "public",
+      "id": "qft_n18--qft_n18",
+      "operator_id": 71,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "vqe_uccsd_n8--vqe_uccsd_n8",
+      "operator_id": 52,
+      "occurrences": 68,
+      "reason": "missing primary packed load alignment"
+    },
+    {
+      "cohort": "public",
+      "id": "vqe_uccsd_n8--vqe_uccsd_n8",
+      "operator_id": 56,
+      "occurrences": 2,
+      "reason": "missing primary packed load alignment"
+    },
+    {
+      "cohort": "public",
+      "id": "vqe_uccsd_n8--vqe_uccsd_n8",
+      "operator_id": 57,
+      "occurrences": 6,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "vqe_uccsd_n8--vqe_uccsd_n8",
+      "operator_id": 59,
+      "occurrences": 2,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "vqe_uccsd_n8--vqe_uccsd_n8",
+      "operator_id": 126,
+      "occurrences": 77,
+      "reason": "missing primary packed load alignment"
+    },
+    {
+      "cohort": "public",
+      "id": "vqe_uccsd_n8--vqe_uccsd_n8",
+      "operator_id": 132,
+      "occurrences": 2,
+      "reason": "normal CAST eliminated loop; unchanged optimized fallback"
+    },
+    {
+      "cohort": "public",
+      "id": "vqe_uccsd_n8--vqe_uccsd_n8",
+      "operator_id": 133,
+      "occurrences": 2,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "vqe_uccsd_n8--vqe_uccsd_n8",
+      "operator_id": 134,
+      "occurrences": 8,
+      "reason": "missing primary packed load alignment"
+    },
+    {
+      "cohort": "public",
+      "id": "vqe_uccsd_n8--vqe_uccsd_n8",
+      "operator_id": 139,
+      "occurrences": 34,
+      "reason": "missing primary packed load alignment"
+    },
+    {
+      "cohort": "public",
+      "id": "vqe_uccsd_n8--vqe_uccsd_n8",
+      "operator_id": 143,
+      "occurrences": 4,
+      "reason": "missing primary packed load alignment"
+    },
+    {
+      "cohort": "public",
+      "id": "vqe_uccsd_n8--vqe_uccsd_n8",
+      "operator_id": 144,
+      "occurrences": 7,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "vqe_uccsd_n8--vqe_uccsd_n8",
+      "operator_id": 145,
+      "occurrences": 4,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "vqe_uccsd_n8--vqe_uccsd_n8",
+      "operator_id": 165,
+      "occurrences": 2,
+      "reason": "missing primary packed load alignment"
+    },
+    {
+      "cohort": "public",
+      "id": "vqe_uccsd_n8--vqe_uccsd_n8",
+      "operator_id": 168,
+      "occurrences": 2,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "vqe_uccsd_n8--vqe_uccsd_n8",
+      "operator_id": 215,
+      "occurrences": 16,
+      "reason": "missing primary packed load alignment"
+    },
+    {
+      "cohort": "public",
+      "id": "vqe_uccsd_n8--vqe_uccsd_n8",
+      "operator_id": 259,
+      "occurrences": 111,
+      "reason": "missing primary packed load alignment"
+    },
+    {
+      "cohort": "public",
+      "id": "vqe_uccsd_n8--vqe_uccsd_n8",
+      "operator_id": 261,
+      "occurrences": 41,
+      "reason": "missing primary packed load alignment"
+    },
+    {
+      "cohort": "public",
+      "id": "vqe_uccsd_n8--vqe_uccsd_n8",
+      "operator_id": 266,
+      "occurrences": 10,
+      "reason": "missing primary packed load alignment"
+    },
+    {
+      "cohort": "public",
+      "id": "vqe_uccsd_n8--vqe_uccsd_n8",
+      "operator_id": 267,
+      "occurrences": 10,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "vqe_uccsd_n8--vqe_uccsd_n8",
+      "operator_id": 273,
+      "occurrences": 4,
+      "reason": "normal CAST eliminated loop; unchanged optimized fallback"
+    },
+    {
+      "cohort": "public",
+      "id": "vqe_uccsd_n8--vqe_uccsd_n8",
+      "operator_id": 274,
+      "occurrences": 4,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "vqe_uccsd_n8--vqe_uccsd_n8",
+      "operator_id": 282,
+      "occurrences": 8,
+      "reason": "missing primary packed load alignment"
+    },
+    {
+      "cohort": "public",
+      "id": "vqe_uccsd_n8--vqe_uccsd_n8",
+      "operator_id": 288,
+      "occurrences": 6,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "vqe_uccsd_n8--vqe_uccsd_n8",
+      "operator_id": 289,
+      "occurrences": 16,
+      "reason": "missing primary packed load alignment"
+    },
+    {
+      "cohort": "public",
+      "id": "vqe_uccsd_n8--vqe_uccsd_n8",
+      "operator_id": 320,
+      "occurrences": 1,
+      "reason": "missing primary packed load alignment"
+    },
+    {
+      "cohort": "public",
+      "id": "vqe_uccsd_n8--vqe_uccsd_n8",
+      "operator_id": 323,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "vqe_uccsd_n8--vqe_uccsd_n8",
+      "operator_id": 327,
+      "occurrences": 16,
+      "reason": "missing primary packed load alignment"
+    },
+    {
+      "cohort": "public",
+      "id": "vqe_uccsd_n8--vqe_uccsd_n8",
+      "operator_id": 334,
+      "occurrences": 1,
+      "reason": "missing primary packed load alignment"
+    },
+    {
+      "cohort": "public",
+      "id": "vqe_uccsd_n8--vqe_uccsd_n8",
+      "operator_id": 337,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "public",
+      "id": "vqe_uccsd_n8--vqe_uccsd_n8",
+      "operator_id": 388,
+      "occurrences": 8,
+      "reason": "missing primary packed load alignment"
+    },
+    {
+      "cohort": "public",
+      "id": "vqe_uccsd_n8--vqe_uccsd_n8",
+      "operator_id": 420,
+      "occurrences": 8,
+      "reason": "missing primary packed load alignment"
+    },
+    {
+      "cohort": "public",
+      "id": "vqe_uccsd_n8--vqe_uccsd_n8",
+      "operator_id": 486,
+      "occurrences": 1,
+      "reason": "missing primary packed load alignment"
+    },
+    {
+      "cohort": "public",
+      "id": "vqe_uccsd_n8--vqe_uccsd_n8",
+      "operator_id": 496,
+      "occurrences": 1,
+      "reason": "missing primary packed load alignment"
+    },
+    {
+      "cohort": "fresh",
+      "id": "random_3_regular_maxcut_qaoa_p4-n12-s202609210101",
+      "operator_id": 12,
+      "occurrences": 1,
+      "reason": "final stores do not exactly cover the original task"
+    },
+    {
+      "cohort": "fresh",
+      "id": "random_3_regular_maxcut_qaoa_p4-n16-s202609210101",
+      "operator_id": 21,
+      "occurrences": 1,
+      "reason": "final stores do not exactly cover the original task"
+    },
+    {
+      "cohort": "fresh",
+      "id": "random_3_regular_maxcut_qaoa_p4-n16-s202609210101",
+      "operator_id": 24,
+      "occurrences": 1,
+      "reason": "final stores do not exactly cover the original task"
+    },
+    {
+      "cohort": "fresh",
+      "id": "random_3_regular_maxcut_qaoa_p4-n16-s202609210101",
+      "operator_id": 34,
+      "occurrences": 1,
+      "reason": "final stores do not exactly cover the original task"
+    },
+    {
+      "cohort": "fresh",
+      "id": "random_3_regular_maxcut_qaoa_p4-n16-s202609210101",
+      "operator_id": 37,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "fresh",
+      "id": "random_3_regular_maxcut_qaoa_p4-n16-s202609210101",
+      "operator_id": 47,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    },
+    {
+      "cohort": "fresh",
+      "id": "random_3_regular_maxcut_qaoa_p4-n20-s202609210101",
+      "operator_id": 21,
+      "occurrences": 1,
+      "reason": "final stores do not exactly cover the original task"
+    },
+    {
+      "cohort": "fresh",
+      "id": "random_3_regular_maxcut_qaoa_p4-n20-s202609210101",
+      "operator_id": 27,
+      "occurrences": 1,
+      "reason": "final stores do not exactly cover the original task"
+    },
+    {
+      "cohort": "fresh",
+      "id": "random_3_regular_maxcut_qaoa_p4-n20-s202609210101",
+      "operator_id": 29,
+      "occurrences": 1,
+      "reason": "final stores do not exactly cover the original task"
+    },
+    {
+      "cohort": "fresh",
+      "id": "random_3_regular_maxcut_qaoa_p4-n20-s202609210101",
+      "operator_id": 31,
+      "occurrences": 1,
+      "reason": "final stores do not exactly cover the original task"
+    },
+    {
+      "cohort": "fresh",
+      "id": "random_3_regular_maxcut_qaoa_p4-n20-s202609210101",
+      "operator_id": 43,
+      "occurrences": 1,
+      "reason": "final stores do not exactly cover the original task"
+    },
+    {
+      "cohort": "fresh",
+      "id": "random_3_regular_maxcut_qaoa_p4-n20-s202609210101",
+      "operator_id": 46,
+      "occurrences": 1,
+      "reason": "final stores do not exactly cover the original task"
+    },
+    {
+      "cohort": "fresh",
+      "id": "random_3_regular_maxcut_qaoa_p4-n20-s202609210101",
+      "operator_id": 59,
+      "occurrences": 1,
+      "reason": "arithmetic vector width is not four"
+    }
+  ],
+  "sources": [
+    {
+      "plan": "archive/20260918-contribution-r11\\extensions\\20261011-k230-neighbor-r18\\circuit-build-20261011T050331Z\\public\\bigadder_n18--bigadder_n18\\PLAN.json",
+      "sha256": "01af84418395608de47854579f75a5cfc5a7900270b2a03deee87ce03fe33a5c",
+      "build": "archive/20260918-contribution-r11\\extensions\\20261011-k230-neighbor-r18\\circuit-build-20261011T050331Z\\public\\bigadder_n18--bigadder_n18\\BUILD.json",
+      "build_sha256": "87f059cb92807f211c3ac7452a2c2d2beaa1944e789128c334640a06ad0c28c1"
+    },
+    {
+      "plan": "archive/20260918-contribution-r11\\extensions\\20261011-k230-neighbor-r18\\circuit-build-20261011T050331Z\\public\\bv_n14--bv_n14\\PLAN.json",
+      "sha256": "b310c66ab15513567fa584d1d3c6c7a1f53fb6304da447e58d6988d958a71215",
+      "build": "archive/20260918-contribution-r11\\extensions\\20261011-k230-neighbor-r18\\circuit-build-20261011T050331Z\\public\\bv_n14--bv_n14\\BUILD.json",
+      "build_sha256": "be3a76a980994f989fe9d29c7a91e9052a0996611e9c022eb511e6c994ad7d5f"
+    },
+    {
+      "plan": "archive/20260918-contribution-r11\\extensions\\20261011-k230-neighbor-r18\\circuit-build-20261011T050331Z\\public\\bv_n19--bv_n19\\PLAN.json",
+      "sha256": "385eaa344a2d3f57adb39605c5fc12f3c75da201a5a5e10d51335800aec56297",
+      "build": "archive/20260918-contribution-r11\\extensions\\20261011-k230-neighbor-r18\\circuit-build-20261011T050331Z\\public\\bv_n19--bv_n19\\BUILD.json",
+      "build_sha256": "e4cde3e8b2eceac2c6922231ad2dbf923537c4888c4bfaf50ab9de1a86783854"
+    },
+    {
+      "plan": "archive/20260918-contribution-r11\\extensions\\20261011-k230-neighbor-r18\\circuit-build-20261011T050331Z\\public\\dnn_n16--dnn_n16\\PLAN.json",
+      "sha256": "a900366d936c519debfe35dfec33b10b1af41be15e082820c61b2d48be3d4282",
+      "build": "archive/20260918-contribution-r11\\extensions\\20261011-k230-neighbor-r18\\circuit-build-20261011T050331Z\\public\\dnn_n16--dnn_n16\\BUILD.json",
+      "build_sha256": "11ed7c6710152831f8e36cff6e75da9ad68f0c95e9bf76697974d35b9b6f4dbf"
+    },
+    {
+      "plan": "archive/20260918-contribution-r11\\extensions\\20261011-k230-neighbor-r18\\circuit-build-20261011T050331Z\\public\\gcm_n13--gcm_h6\\PLAN.json",
+      "sha256": "068a8fa84437ebfc66a1182e5c034fa47a502a1dd0f806bdcf3ba8a57e6de4bd",
+      "build": "archive/20260918-contribution-r11\\extensions\\20261011-k230-neighbor-r18\\circuit-build-20261011T050331Z\\public\\gcm_n13--gcm_h6\\BUILD.json",
+      "build_sha256": "8ab87a2de9a70a152cedc6adeb2cd5c65cda33aefeb54718d22462fc6c932afb"
+    },
+    {
+      "plan": "archive/20260918-contribution-r11\\extensions\\20261011-k230-neighbor-r18\\circuit-build-20261011T050331Z\\public\\multiplier_n15--multiplier_n15\\PLAN.json",
+      "sha256": "cd0206d02bc786c90504b2c7ae8611415119cfc5613f50e04633c7bb747f1fbc",
+      "build": "archive/20260918-contribution-r11\\extensions\\20261011-k230-neighbor-r18\\circuit-build-20261011T050331Z\\public\\multiplier_n15--multiplier_n15\\BUILD.json",
+      "build_sha256": "ef57eccf1144c77d3583146574a268216645da7e9fdf7b2f62355920127f0b55"
+    },
+    {
+      "plan": "archive/20260918-contribution-r11\\extensions\\20261011-k230-neighbor-r18\\circuit-build-20261011T050331Z\\public\\multiply_n13--multiply_n13\\PLAN.json",
+      "sha256": "29b7269b8b909ee591aeeb392eaa7e019101d162d8a49ca83c39d54adc60eb8b",
+      "build": "archive/20260918-contribution-r11\\extensions\\20261011-k230-neighbor-r18\\circuit-build-20261011T050331Z\\public\\multiply_n13--multiply_n13\\BUILD.json",
+      "build_sha256": "a8127a015841c336ae43289de4f2b57b9c2390af2e9972f18a836c961b9c54d9"
+    },
+    {
+      "plan": "archive/20260918-contribution-r11\\extensions\\20261011-k230-neighbor-r18\\circuit-build-20261011T050331Z\\public\\qft_n18--qft_n18\\PLAN.json",
+      "sha256": "2b6025367a1478c376b6f09bee035f59b911d68d3e33e28f933b0a61cd811168",
+      "build": "archive/20260918-contribution-r11\\extensions\\20261011-k230-neighbor-r18\\circuit-build-20261011T050331Z\\public\\qft_n18--qft_n18\\BUILD.json",
+      "build_sha256": "313c0722f3255623ad52178a88f6d7607f42fdafcd9cb2b7c3564e7cd0a02f78"
+    },
+    {
+      "plan": "archive/20260918-contribution-r11\\extensions\\20261011-k230-neighbor-r18\\circuit-build-20261011T050331Z\\public\\qram_n20--qram_n20\\PLAN.json",
+      "sha256": "159b768dcb3b6f536f4cce9de5e6ba40a3b8f57d4eef2e6da9befaef4892d42d",
+      "build": "archive/20260918-contribution-r11\\extensions\\20261011-k230-neighbor-r18\\circuit-build-20261011T050331Z\\public\\qram_n20--qram_n20\\BUILD.json",
+      "build_sha256": "50188d934238adc6a8e1197f7c79d079e1efe5643573618461cfdb770ee71ef4"
+    },
+    {
+      "plan": "archive/20260918-contribution-r11\\extensions\\20261011-k230-neighbor-r18\\circuit-build-20261011T050331Z\\public\\sat_n11--sat_n11\\PLAN.json",
+      "sha256": "cdc36db44d84786a380d728a8c4a33690660974400ffa1113c62855bc1814174",
+      "build": "archive/20260918-contribution-r11\\extensions\\20261011-k230-neighbor-r18\\circuit-build-20261011T050331Z\\public\\sat_n11--sat_n11\\BUILD.json",
+      "build_sha256": "b9ba1e39a6dbe727fb3d52c6b2609f806b2c13c74aa83568e83e63cd7a6aa6a8"
+    },
+    {
+      "plan": "archive/20260918-contribution-r11\\extensions\\20261011-k230-neighbor-r18\\circuit-build-20261011T050331Z\\public\\adder_n10--adder_n10\\PLAN.json",
+      "sha256": "cd8b3f0419eb6722402bb0d090a5838c5d5a0a1fbaa7516d8d313c6faf5cc05e",
+      "build": "archive/20260918-contribution-r11\\extensions\\20261011-k230-neighbor-r18\\circuit-build-20261011T050331Z\\public\\adder_n10--adder_n10\\BUILD.json",
+      "build_sha256": "442adcf2e5e4c269fb7699eeced1eea9c636bb6a16d66428a1d4f1436f2eeb94"
+    },
+    {
+      "plan": "archive/20260918-contribution-r11\\extensions\\20261011-k230-neighbor-r18\\circuit-build-20261011T050331Z\\public\\dnn_n8--dnn_n8\\PLAN.json",
+      "sha256": "d7a09b407a568d90013d08d13cead13ebde85d81151581b74252acf2d0c2373c",
+      "build": "archive/20260918-contribution-r11\\extensions\\20261011-k230-neighbor-r18\\circuit-build-20261011T050331Z\\public\\dnn_n8--dnn_n8\\BUILD.json",
+      "build_sha256": "484b942a3f791139b9322c1d26cfc87612ff9de516e65e4edb6593cdb10d5427"
+    },
+    {
+      "plan": "archive/20260918-contribution-r11\\extensions\\20261011-k230-neighbor-r18\\circuit-build-20261011T050331Z\\public\\ising_n10--ising_n10\\PLAN.json",
+      "sha256": "5a2ee87659ebfe7daf5519d7c5f5962f4b249b028879a116315bf7dea2c057dd",
+      "build": "archive/20260918-contribution-r11\\extensions\\20261011-k230-neighbor-r18\\circuit-build-20261011T050331Z\\public\\ising_n10--ising_n10\\BUILD.json",
+      "build_sha256": "e4a70387dba49154e6a160f18a41a789ce298570ac1e6071f89daa0d00d08602"
+    },
+    {
+      "plan": "archive/20260918-contribution-r11\\extensions\\20261011-k230-neighbor-r18\\circuit-build-20261011T053525Z\\public\\vqe_uccsd_n8--vqe_uccsd_n8\\PLAN.json",
+      "sha256": "27ef2527af53ab2b62c638782c3fb48002410bfbae55f1c1dec725b5708f800a",
+      "build": "archive/20260918-contribution-r11\\extensions\\20261011-k230-neighbor-r18\\circuit-build-20261011T053525Z\\public\\vqe_uccsd_n8--vqe_uccsd_n8\\BUILD.json",
+      "build_sha256": "499f8daff2e22a9e680c00c041b6cea5c0799aedc96d573a8237faf4f5a9d509"
+    },
+    {
+      "plan": "archive/20260918-contribution-r11\\extensions\\20261011-k230-neighbor-r18\\circuit-build-20261011T050331Z\\fresh\\random_pair_rotation_cz-n12-s202609210101\\PLAN.json",
+      "sha256": "9a57662e6c953982c25ba6c47eecab1003c00f6707a5cebded10ca74e54bc45e",
+      "build": "archive/20260918-contribution-r11\\extensions\\20261011-k230-neighbor-r18\\circuit-build-20261011T050331Z\\fresh\\random_pair_rotation_cz-n12-s202609210101\\BUILD.json",
+      "build_sha256": "4b59e34502aff87559ec6f5e5bb3bdc215ed0d1453146bec5c360b523c3b2084"
+    },
+    {
+      "plan": "archive/20260918-contribution-r11\\extensions\\20261011-k230-neighbor-r18\\circuit-build-20261011T050331Z\\fresh\\random_pair_rotation_cz-n16-s202609210101\\PLAN.json",
+      "sha256": "9c98981490921244f499d5e0aa7760400b1bbbb6e89998713fe172f2bf2ba68d",
+      "build": "archive/20260918-contribution-r11\\extensions\\20261011-k230-neighbor-r18\\circuit-build-20261011T050331Z\\fresh\\random_pair_rotation_cz-n16-s202609210101\\BUILD.json",
+      "build_sha256": "60fa660ed6fa01a7b60906baad71780c531e43063f0809bf603e6281f8459386"
+    },
+    {
+      "plan": "archive/20260918-contribution-r11\\extensions\\20261011-k230-neighbor-r18\\circuit-build-20261011T050331Z\\fresh\\random_pair_rotation_cz-n20-s202609210101\\PLAN.json",
+      "sha256": "d3f7d69439f4dcea2f840b9cf424971d94451f8c69cfe1241e5be87a9466b39b",
+      "build": "archive/20260918-contribution-r11\\extensions\\20261011-k230-neighbor-r18\\circuit-build-20261011T050331Z\\fresh\\random_pair_rotation_cz-n20-s202609210101\\BUILD.json",
+      "build_sha256": "680fba92e89fe7f21d5805b91ffb59e14a880850c74ee2590c743a5b1db2f64a"
+    },
+    {
+      "plan": "archive/20260918-contribution-r11\\extensions\\20261011-k230-neighbor-r18\\circuit-build-20261011T050331Z\\fresh\\grid_rotation_cz-n12-s202609210101\\PLAN.json",
+      "sha256": "32388db46dce3ca6c81fa59e771e53fc29aef872b95a92cb201a564c72c1e4d6",
+      "build": "archive/20260918-contribution-r11\\extensions\\20261011-k230-neighbor-r18\\circuit-build-20261011T050331Z\\fresh\\grid_rotation_cz-n12-s202609210101\\BUILD.json",
+      "build_sha256": "988766cf0272db9b4ffbf25fe406508c9ce3fd14c173bf5d94fba555d6750ef8"
+    },
+    {
+      "plan": "archive/20260918-contribution-r11\\extensions\\20261011-k230-neighbor-r18\\circuit-build-20261011T050331Z\\fresh\\grid_rotation_cz-n16-s202609210101\\PLAN.json",
+      "sha256": "b563fe17480340851614feb41aaa7e2a689f649176cf1afbdbfc48c163351ab1",
+      "build": "archive/20260918-contribution-r11\\extensions\\20261011-k230-neighbor-r18\\circuit-build-20261011T050331Z\\fresh\\grid_rotation_cz-n16-s202609210101\\BUILD.json",
+      "build_sha256": "5f268758d65f37d3ccfe9c604acf571e37ffe90a6c59ba9ff30cea31fbb1545a"
+    },
+    {
+      "plan": "archive/20260918-contribution-r11\\extensions\\20261011-k230-neighbor-r18\\circuit-build-20261011T050331Z\\fresh\\grid_rotation_cz-n20-s202609210101\\PLAN.json",
+      "sha256": "da194e5299c8ba8c76bfa96fc3e765560e3b88c747d3650023331c0871b2108c",
+      "build": "archive/20260918-contribution-r11\\extensions\\20261011-k230-neighbor-r18\\circuit-build-20261011T050331Z\\fresh\\grid_rotation_cz-n20-s202609210101\\BUILD.json",
+      "build_sha256": "925902d8458ab90f58cd029ba8294133cb35246f8a565ec660b17e15c948bfcb"
+    },
+    {
+      "plan": "archive/20260918-contribution-r11\\extensions\\20261011-k230-neighbor-r18\\circuit-build-20261011T050331Z\\fresh\\random_3_regular_maxcut_qaoa_p4-n12-s202609210101\\PLAN.json",
+      "sha256": "ef7100dbbb17bca4a5a896cb5fda8eada7a9a261f8a787a240575458f3a7b579",
+      "build": "archive/20260918-contribution-r11\\extensions\\20261011-k230-neighbor-r18\\circuit-build-20261011T050331Z\\fresh\\random_3_regular_maxcut_qaoa_p4-n12-s202609210101\\BUILD.json",
+      "build_sha256": "4becc6f9e8a5566073548f4ef8b449aaf50fe1ed49eaf90f8d27029b5bc16e4d"
+    },
+    {
+      "plan": "archive/20260918-contribution-r11\\extensions\\20261011-k230-neighbor-r18\\circuit-build-20261011T050331Z\\fresh\\random_3_regular_maxcut_qaoa_p4-n16-s202609210101\\PLAN.json",
+      "sha256": "848440b338da044f4f18c9d21af5353d1461f0c3cbad9dfb1cfee5c4f602ee0c",
+      "build": "archive/20260918-contribution-r11\\extensions\\20261011-k230-neighbor-r18\\circuit-build-20261011T050331Z\\fresh\\random_3_regular_maxcut_qaoa_p4-n16-s202609210101\\BUILD.json",
+      "build_sha256": "160fa23bb46f017247bc82a4e0dcd1650009c677df1f339aa31b3f731bcb78c5"
+    },
+    {
+      "plan": "archive/20260918-contribution-r11\\extensions\\20261011-k230-neighbor-r18\\circuit-build-20261011T050331Z\\fresh\\random_3_regular_maxcut_qaoa_p4-n20-s202609210101\\PLAN.json",
+      "sha256": "50bc1917602eafb332fb38b163e117d128ac3cd562d86b4c98a74dced61f3c06",
+      "build": "archive/20260918-contribution-r11\\extensions\\20261011-k230-neighbor-r18\\circuit-build-20261011T050331Z\\fresh\\random_3_regular_maxcut_qaoa_p4-n20-s202609210101\\BUILD.json",
+      "build_sha256": "94ac421f255dfae8d60e2d174aa361a962e9f30d62d19eec8770fbaa3df412c0"
+    }
+  ]
+}

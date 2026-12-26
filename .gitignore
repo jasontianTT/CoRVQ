@@ -9,3 +9,14 @@ build/
 __pycache__/
 *.pyc
 .DS_Store
+.venv/
+
+# Inputs to the static register-spill check
+!/results/static_audits/compiled_objects/k230_s86_univ4q_fp32.o
+!/results/static_audits/compiled_objects/k230_s86_univ4q_fp64.o
+!/results/static_audits/compiled_objects/qsim_baselines.o
+!/results/static_audits/compiled_objects/s84_dense_fp64.o
+!/results/static_audits/compiled_objects/s84_exact_fp32.o
+!/results/static_audits/compiled_objects/s84_exact_fp64.o
+!/results/static_audits/compiled_objects/s84_univ_fp32.o
+!/results/static_audits/compiled_objects/s84_univ_fp64.o

@@ -1,0 +1,824 @@
+{
+  "scope": "first eligible operator by frozen registry order in first public input; k=4, not the illustrative k=2 example; post-register-allocation original native objects, re-linked without optimization or relaxation solely for resolved static branches; no dynamic measurement",
+  "operator": {
+    "id": 75,
+    "targets": [
+      2,
+      3,
+      11
+    ],
+    "matrix_bits": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2999185174,
+      862749534,
+      1053028114,
+      1064076125,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1053028116,
+      1064076124,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1053028114,
+      1064076125,
+      2999185174,
+      862749534,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1053028116,
+      1064076124,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1053028116,
+      1064076124,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      858209652,
+      2995424210,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1053028114,
+      1064076125,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1053028116,
+      1064076124,
+      0,
+      0,
+      1053028114,
+      1064076125,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      858209652,
+      2995424210,
+      0,
+      0
+    ]
+  },
+  "components": [
+    [
+      0,
+      2,
+      3,
+      4
+    ],
+    [
+      1,
+      5,
+      6,
+      7
+    ]
+  ],
+  "legal_component_lmul": [
+    1,
+    2
+  ],
+  "full_input_legal_lmul": [
+    1
+  ],
+  "unchanged_matrix_semantics": true,
+  "cast_tolerance_changes_for_this_matrix": 0,
+  "compiler_rsp": "--target=riscv64-linux-gnu\n-O3\n-fno-lto\n-march=rv64gcv\n-mabi=lp64d\n-mrvv-vector-bits=256\n-mllvm\n-riscv-v-vector-bits-min=256\n-mllvm\n-riscv-v-vector-bits-max=256\n-ffp-contract=fast\n-c\narchive/20260918-contribution-r11/extensions/20260921-fgcs-evidence-r16/build/confirmation-a01/rv2/public/bigadder_n18--bigadder_n18/ir/r14_cast_constant_75_w256.ll\n-o\narchive/20260918-contribution-r11/extensions/20260921-fgcs-evidence-r16/build/confirmation-a01/rv2/public/bigadder_n18--bigadder_n18/r14_cast_constant_75_w256.o\n",
+  "normal_cast_optimization": true,
+  "build_result_sha256": "ed6fd09ba565316d9f0bd83e092a287d25278b8e1eb42f5787590b30d5de6992",
+  "object_sha256": {
+    "archive/20260918-contribution-r11\\extensions\\20260921-fgcs-evidence-r16\\build\\confirmation-a01\\rv2\\public\\bigadder_n18--bigadder_n18\\kernels.o": "70c37c9d18db54227b8a23cc7942cc72a4cf0621f8749e4f5cc314fcd1fc5a0c",
+    "archive/20260918-contribution-r11\\extensions\\20260921-fgcs-evidence-r16\\build\\confirmation-a01\\rv2\\public\\bigadder_n18--bigadder_n18\\whole_m1.o": "d1bc298adb0885c9af6e44f89dcbc25e013db164d25829e171ca6faac4773c71",
+    "archive/20260918-contribution-r11\\extensions\\20260921-fgcs-evidence-r16\\build\\confirmation-a01\\rv2\\public\\bigadder_n18--bigadder_n18\\r14_cast_constant_75_w256.o": "f219d47c8a0be61f01eeabbc47f8544024d6394a647817bb501f7c9d21614595"
+  },
+  "stack_analyzer_sha256": "6eb4c6a609c8e16a715421bc09bf1c253fde50e1e0e21ddf1c65741c366096af",
+  "details": [
+    {
+      "vector_stack_sites_in_loop": 0,
+      "vector_stack_sites_outside_loop": 0,
+      "symbol": "r14_op0_v0",
+      "instructions": 129,
+      "vset": [
+        [
+          32,
+          1
+        ]
+      ],
+      "physical_registers_touched": 19,
+      "registers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "conservative_cfg_peak_live": 19,
+      "vector_stack_sites": 0,
+      "stack_sites": [],
+      "old_input_versions": [
+        {
+          "load": "0x11182",
+          "registers": [
+            0,
+            1
+          ],
+          "last_use": "0x112aa"
+        },
+        {
+          "load": "0x1118a",
+          "registers": [
+            2,
+            3
+          ],
+          "last_use": "0x1133a"
+        },
+        {
+          "load": "0x11192",
+          "registers": [
+            4,
+            5
+          ],
+          "last_use": "0x11282"
+        },
+        {
+          "load": "0x1119a",
+          "registers": [
+            6,
+            7
+          ],
+          "last_use": "0x11242"
+        },
+        {
+          "load": "0x111a2",
+          "registers": [
+            8,
+            9
+          ],
+          "last_use": "0x1125a"
+        },
+        {
+          "load": "0x111aa",
+          "registers": [
+            10,
+            11
+          ],
+          "last_use": "0x1121a"
+        },
+        {
+          "load": "0x111b2",
+          "registers": [
+            12,
+            13
+          ],
+          "last_use": "0x11352"
+        },
+        {
+          "load": "0x111ba",
+          "registers": [
+            14,
+            15
+          ],
+          "last_use": "0x11312"
+        }
+      ],
+      "disassembly_sha256": "b57139510bd524fa1c16525336bcc6a7c65e060ac77945fdea2ff90085126bba"
+    },
+    {
+      "vector_stack_sites_in_loop": 0,
+      "vector_stack_sites_outside_loop": 0,
+      "symbol": "r14_op0_v1",
+      "instructions": 129,
+      "vset": [
+        [
+          32,
+          1
+        ]
+      ],
+      "physical_registers_touched": 11,
+      "registers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "conservative_cfg_peak_live": 11,
+      "vector_stack_sites": 0,
+      "stack_sites": [],
+      "old_input_versions": [
+        {
+          "load": "0x10012",
+          "registers": [
+            0,
+            1
+          ],
+          "last_use": "0x100f2"
+        },
+        {
+          "load": "0x1001a",
+          "registers": [
+            2,
+            3
+          ],
+          "last_use": "0x100ca"
+        },
+        {
+          "load": "0x10022",
+          "registers": [
+            4,
+            5
+          ],
+          "last_use": "0x1008a"
+        },
+        {
+          "load": "0x1002a",
+          "registers": [
+            6,
+            7
+          ],
+          "last_use": "0x100a2"
+        },
+        {
+          "load": "0x10102",
+          "registers": [
+            0,
+            1
+          ],
+          "last_use": "0x101ca"
+        },
+        {
+          "load": "0x1010a",
+          "registers": [
+            2,
+            3
+          ],
+          "last_use": "0x1013a"
+        },
+        {
+          "load": "0x10112",
+          "registers": [
+            4,
+            5
+          ],
+          "last_use": "0x101e2"
+        },
+        {
+          "load": "0x1011a",
+          "registers": [
+            6,
+            7
+          ],
+          "last_use": "0x101a2"
+        }
+      ],
+      "disassembly_sha256": "e6a5be5e2b45b3a80af087c7ad94caf9aed18ec36aa6b3b0c99302ab4bb35fb9"
+    },
+    {
+      "vector_stack_sites_in_loop": 0,
+      "vector_stack_sites_outside_loop": 0,
+      "symbol": "r14_op0_v2",
+      "instructions": 129,
+      "vset": [
+        [
+          32,
+          2
+        ]
+      ],
+      "physical_registers_touched": 22,
+      "registers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "conservative_cfg_peak_live": 22,
+      "vector_stack_sites": 0,
+      "stack_sites": [],
+      "old_input_versions": [
+        {
+          "load": "0x10210",
+          "registers": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "last_use": "0x102f0"
+        },
+        {
+          "load": "0x10218",
+          "registers": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "last_use": "0x102c8"
+        },
+        {
+          "load": "0x10220",
+          "registers": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "last_use": "0x10288"
+        },
+        {
+          "load": "0x10228",
+          "registers": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "last_use": "0x102a0"
+        },
+        {
+          "load": "0x10300",
+          "registers": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "last_use": "0x103c8"
+        },
+        {
+          "load": "0x10308",
+          "registers": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "last_use": "0x10338"
+        },
+        {
+          "load": "0x10310",
+          "registers": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "last_use": "0x103e0"
+        },
+        {
+          "load": "0x10318",
+          "registers": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "last_use": "0x103a0"
+        }
+      ],
+      "disassembly_sha256": "f61eec2493cb420f2eecd481c43d90b7f70754d2fb0342896f9a54f4e2aaa5d5"
+    },
+    {
+      "vector_stack_sites_in_loop": 20,
+      "vector_stack_sites_outside_loop": 2,
+      "symbol": "r14_cast_constant_75_w256",
+      "instructions": 622,
+      "vset": [
+        [
+          16,
+          0.25
+        ],
+        [
+          32,
+          1
+        ],
+        [
+          32,
+          2
+        ]
+      ],
+      "physical_registers_touched": 32,
+      "registers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "conservative_cfg_peak_live": 24,
+      "vector_stack_sites": 22,
+      "stack_sites": [
+        {
+          "address": "0x11a5e",
+          "op": "vs1r.v",
+          "operands": "v8,(a4)",
+          "base": "a4"
+        },
+        {
+          "address": "0x11ad0",
+          "op": "vs1r.v",
+          "operands": "v8,(a4)",
+          "base": "a4"
+        },
+        {
+          "address": "0x11b46",
+          "op": "vl1r.v",
+          "operands": "v0,(a4)",
+          "base": "a4"
+        },
+        {
+          "address": "0x12176",
+          "op": "vl1r.v",
+          "operands": "v6,(a7)",
+          "base": "a7"
+        },
+        {
+          "address": "0x121a2",
+          "op": "vs4r.v",
+          "operands": "v8,(a7)",
+          "base": "a7"
+        },
+        {
+          "address": "0x121c2",
+          "op": "vs4r.v",
+          "operands": "v8,(a7)",
+          "base": "a7"
+        },
+        {
+          "address": "0x121e6",
+          "op": "vs1r.v",
+          "operands": "v12,(a7)",
+          "base": "a7"
+        },
+        {
+          "address": "0x12232",
+          "op": "vs4r.v",
+          "operands": "v8,(a7)",
+          "base": "a7"
+        },
+        {
+          "address": "0x1226e",
+          "op": "vs4r.v",
+          "operands": "v8,(a7)",
+          "base": "a7"
+        },
+        {
+          "address": "0x122a6",
+          "op": "vl4r.v",
+          "operands": "v20,(a7)",
+          "base": "a7"
+        },
+        {
+          "address": "0x122d2",
+          "op": "vs8r.v",
+          "operands": "v0,(a7)",
+          "base": "a7"
+        },
+        {
+          "address": "0x122da",
+          "op": "vl4r.v",
+          "operands": "v20,(a7)",
+          "base": "a7"
+        },
+        {
+          "address": "0x122ee",
+          "op": "vl1r.v",
+          "operands": "v8,(a7)",
+          "base": "a7"
+        },
+        {
+          "address": "0x12316",
+          "op": "vs8r.v",
+          "operands": "v24,(a7)",
+          "base": "a7"
+        },
+        {
+          "address": "0x1231e",
+          "op": "vl4r.v",
+          "operands": "v12,(a7)",
+          "base": "a7"
+        },
+        {
+          "address": "0x1232a",
+          "op": "vl4r.v",
+          "operands": "v12,(a7)",
+          "base": "a7"
+        },
+        {
+          "address": "0x12356",
+          "op": "vs4r.v",
+          "operands": "v28,(a7)",
+          "base": "a7"
+        },
+        {
+          "address": "0x12366",
+          "op": "vl8r.v",
+          "operands": "v24,(a7)",
+          "base": "a7"
+        },
+        {
+          "address": "0x12372",
+          "op": "vl8r.v",
+          "operands": "v0,(a7)",
+          "base": "a7"
+        },
+        {
+          "address": "0x12382",
+          "op": "vl4r.v",
+          "operands": "v24,(a7)",
+          "base": "a7"
+        },
+        {
+          "address": "0x1238e",
+          "op": "vl8r.v",
+          "operands": "v24,(a7)",
+          "base": "a7"
+        },
+        {
+          "address": "0x1239c",
+          "op": "vl4r.v",
+          "operands": "v16,(a5)",
+          "base": "a5"
+        }
+      ],
+      "old_input_versions": [],
+      "disassembly_sha256": "cea373fee28643280a9efc25792b24107c646f82ebce3af6c2894a45bed29c60"
+    }
+  ],
+  "optimized_cast_ir": {
+    "optimized_ir_sha256": "f3875f4ca7cf65d1369a75589ae8703201fc5608b02f2efae5e88509e8b6dedd",
+    "old_input_ssa": {
+      "%re.0.0": {
+        "row": 0,
+        "definition_line": 25,
+        "last_use_line": 78
+      },
+      "%im.0.0": {
+        "row": 0,
+        "definition_line": 26,
+        "last_use_line": 77
+      },
+      "%re.0.1": {
+        "row": 1,
+        "definition_line": 27,
+        "last_use_line": 94
+      },
+      "%im.0.1": {
+        "row": 1,
+        "definition_line": 28,
+        "last_use_line": 93
+      },
+      "%re.0.2": {
+        "row": 2,
+        "definition_line": 29,
+        "last_use_line": 66
+      },
+      "%im.0.2": {
+        "row": 2,
+        "definition_line": 30,
+        "last_use_line": 65
+      },
+      "%re.0.3": {
+        "row": 3,
+        "definition_line": 31,
+        "last_use_line": 58
+      },
+      "%im.0.3": {
+        "row": 3,
+        "definition_line": 32,
+        "last_use_line": 57
+      },
+      "%re.1.0": {
+        "row": 4,
+        "definition_line": 35,
+        "last_use_line": 62
+      },
+      "%im.1.0": {
+        "row": 4,
+        "definition_line": 36,
+        "last_use_line": 61
+      },
+      "%re.1.1": {
+        "row": 5,
+        "definition_line": 37,
+        "last_use_line": 54
+      },
+      "%im.1.1": {
+        "row": 5,
+        "definition_line": 38,
+        "last_use_line": 53
+      },
+      "%re.1.2": {
+        "row": 6,
+        "definition_line": 39,
+        "last_use_line": 98
+      },
+      "%im.1.2": {
+        "row": 6,
+        "definition_line": 40,
+        "last_use_line": 97
+      },
+      "%re.1.3": {
+        "row": 7,
+        "definition_line": 41,
+        "last_use_line": 90
+      },
+      "%im.1.3": {
+        "row": 7,
+        "definition_line": 42,
+        "last_use_line": 89
+      }
+    },
+    "stores": [
+      {
+        "line": 74,
+        "instruction": "store <64 x float> %amp.merged.hi.0, ptr %ptr.sv.begin, align 256",
+        "output_rows": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "components": [
+          0,
+          1
+        ],
+        "old_vectors_still_used_later": [
+          "%re.0.0",
+          "%im.0.0",
+          "%re.0.1",
+          "%im.0.1",
+          "%re.1.2",
+          "%im.1.2",
+          "%re.1.3",
+          "%im.1.3"
+        ]
+      },
+      {
+        "line": 106,
+        "instruction": "store <64 x float> %amp.merged.hi.1, ptr %ptr.sv.hi.1, align 256",
+        "output_rows": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "components": [
+          0,
+          1
+        ],
+        "old_vectors_still_used_later": []
+      }
+    ],
+    "old_input_ssa_dead_before_first_store": 8
+  },
+  "boundaries": [
+    "LMUL and physical liveness describe different quantities; partial-update liveness is conservative.",
+    "CAST retains native packed access and constant specialization; SegQ retains interleaved indexed access and scalar coefficient loads. Same matrix and sparse semantic work do not make instruction streams identical.",
+    "Vector stack sites count proven static memory instructions, not dynamic spill bytes or causal performance. Scalar spills and unknown pointer provenance are excluded.",
+    "One compiled case cannot prove that all compilers or all CAST matrices lack component scheduling."
+  ]
+}

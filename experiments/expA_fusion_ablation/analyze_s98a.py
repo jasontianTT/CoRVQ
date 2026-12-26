@@ -6,7 +6,8 @@ import sys
 from collections import defaultdict
 
 HERE = pathlib.Path(__file__).resolve().parent
-RES = HERE / "results"
+ART_ROOT = HERE.parents[1]
+RES = ART_ROOT / "results"
 
 
 def cohort_of(cid):
@@ -172,12 +173,23 @@ def analyze_jsonl(path: pathlib.Path, label: str):
 
 def main():
     summary = {}
-    for brd, sub in [("k230_vlen128", "k230_s98a_measure/raw.jsonl"), ("rv2_vlen256", "rv2_s98a_measure/raw.jsonl")]:
-        p = RES / sub
-        if p.exists():
-            summary[brd] = analyze_jsonl(p, brd)
-    (RES / "S98A_SUMMARY.json").write_text(json.dumps(summary, indent=2) + "\n")
-    print(f"\nSaved {RES / 'S98A_SUMMARY.json'}")
+    inputs = [
+        ("k230_vlen128", RES / "raw/k230_s98a_live_fuser5.jsonl", HERE / "results/k230_s98a_measure/raw.jsonl"),
+        ("rv2_vlen256", RES / "raw/rv2_s98a_live_fuser5.jsonl", HERE / "results/rv2_s98a_measure/raw.jsonl"),
+    ]
+    for brd, p_art, p_leg in inputs:
+        p = p_art if p_art.exists() else p_leg
+        if not p.exists():
+            raise FileNotFoundError(f"Missing S98A raw JSONL for {brd}: {p_art}")
+        summary[brd] = analyze_jsonl(p, brd)
+    archived = RES / "S98A_fuser5_summary.json"
+    if "--write" in sys.argv:
+        archived.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+        print(f"\nWrote {archived}")
+    else:
+        ref = json.loads(archived.read_text(encoding="utf-8"))
+        assert ref == json.loads(json.dumps(summary)), "Recomputed S98A summary differs from archived S98A_fuser5_summary.json!"
+        print(f"\nVERIFIED: Recomputed S98A raw ABBA summary matches {archived.name} 100%.")
 
 
 if __name__ == "__main__":
