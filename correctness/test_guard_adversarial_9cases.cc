@@ -1,9 +1,7 @@
-// Exhaustive P0-01 & P0-02 Verification Harness (Host x86-64 + RISC-V QEMU compatible)
-// 1. P0-02: Generates exact F=3 fused matrices for ALL 100 steps x 2 workloads (11,400 ops, 1,459,200 floats)
-//    and dumps per-op union of |v| > 1e-8 and |v| != 0 float indices for Python comparison vs actual CAST .ll IR!
-// 2. P0-01: Compares exact 32-byte category-array guard vs 64-bit FNV-1a guard across all 200 steps,
-//    verifies 0 hash collisions, 0 routing discrepancies, BITWISE-EXACT B3==B4 state equivalence (max |psi_B3 - psi_B4| == 0),
-//    and runs adversarial unit tests (zero<->nz, +1<->-1<->general, partition change, target/slot mismatch, NaN/Inf, injected FNV collision)!
+// Exercise the plan guard and record the largest absolute value of each matrix
+// coefficient over 100 steps per workload. Compare cached permutations and
+// permuted matrices with fresh ones. The separate board benchmark
+// (s98b_dynamic_bench.cc) compares B3 and B4 state vectors.
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -76,7 +74,7 @@ static inline bool ExactGuardMatches(const std::vector<unsigned>& q_cached, cons
   if (q_cached.empty() || q_cached != q_in) return false;
   if (sc.nz_mask != si.nz_mask) return false;
   if (sc.fnv_hash != si.fnv_hash) return false;  // fast pre-filter
-  return std::memcmp(sc.cat_bytes.data(), si.cat_bytes.data(), 32) == 0;  // exact 32-byte equality!
+  return std::memcmp(sc.cat_bytes.data(), si.cat_bytes.data(), 32) == 0;
 }
 
 // Replicate deterministic S84PrepareUniv3Q canonical ordering from s84_kernels.h
@@ -199,7 +197,7 @@ static std::vector<qsim::GateQSim<float>> InstantiateGates(
 }
 
 static void RunAdversarialUnitTests() {
-  std::cout << "=== ADVERSARIAL P0-01 UNIT TESTS ===\n";
+  std::cout << "Guard tests\n";
   auto mk_id = []() {
     std::vector<float> m(128, 0.0f);
     for (unsigned i = 0; i < 8; ++i) m[2 * (i * 8 + i)] = 1.0f;
@@ -254,11 +252,11 @@ static void RunAdversarialUnitTests() {
   if (ExactGuardMatches(q0, s_nan, q0, s_nan)) throw std::runtime_error("FAIL T7 NaN-self");
   std::cout << "  [PASS] T7 NaN / Inf rejected\n";
 
-  // Test 8: Synthetic INJECTED FNV-1a hash collision (same nz_mask AND forced identical fnv_hash, different cat_bytes!)
+  // Test 8: Different categories with the same mask and a forced hash match.
   auto s_fake_coll = ComputeExactGuard(m_p2m, 8);  // same nz_mask as s_base, different category (+1 vs -1)
-  s_fake_coll.fnv_hash = s_base.fnv_hash;          // force hash collision!
+  s_fake_coll.fnv_hash = s_base.fnv_hash;
   if (ExactGuardMatches(q0, s_base, q0, s_fake_coll)) throw std::runtime_error("FAIL T8 hash collision");
-  std::cout << "  [PASS] T8 injected FNV-1a 64-bit hash collision rejected by 32-byte exact check!\n";
+  std::cout << "  [PASS] T8 injected FNV-1a 64-bit hash collision rejected by 32-byte exact check\n";
 
   // Test 9: Continuous -> Boundary -> Continuous round-trip
   std::vector<float> seq[3] = {m_g1, m_base, m_g2};
@@ -271,7 +269,7 @@ static void RunAdversarialUnitTests() {
   cache_sig = ComputeExactGuard(seq[2], 8);
   bool hit_cont2 = ExactGuardMatches(q0, cache_sig, q0, ComputeExactGuard(seq[0], 8));
   if (!hit_cont2) throw std::runtime_error("FAIL T9 cont2 hit");
-  std::cout << "  [PASS] T9 continuous -> boundary -> continuous transitions verified!\n";
+  std::cout << "  [PASS] T9 continuous -> boundary -> continuous transitions verified\n";
 }
 
 int main(int argc, char** argv) {
@@ -308,9 +306,9 @@ int main(int argc, char** argv) {
       for (int k = 0; k < 8; ++k) pf >> params[s][k];
     }
 
-    // Track per-op max |float[fi]| across ALL 100 steps for P0-02 IR audit!
+    // Track the maximum magnitude of each coefficient for the IR check.
     std::vector<std::vector<double>> max_abs_by_op;
-    // Track P0-01 cache exact vs FNV-only equivalence + exact perm & perm_matrix identity vs fresh B3!
+    // Compare guard decisions and cached permutations with fresh preparation.
     struct CacheSlot {
       std::vector<unsigned> q;
       ExactGuardSig sig;
@@ -336,7 +334,7 @@ int main(int argc, char** argv) {
           max_abs_by_op[oi].assign(2 * d * d, 0.0);
         }
       }
-      if (fused.size() != max_abs_by_op.size()) throw std::runtime_error("op count changed!");
+      if (fused.size() != max_abs_by_op.size()) throw std::runtime_error("operator count changed");
       for (size_t oi = 0; oi < fused.size(); ++oi) {
         ++total_ops;
         const auto& fg = fused[oi];
@@ -385,7 +383,7 @@ int main(int argc, char** argv) {
         }
       }
     }
-    std::cout << "=== 100-STEP EXACT AUDIT: " << w.name << " ===\n"
+    std::cout << "Sweep: " << w.name << "\n"
               << "  total_op_evals=" << total_ops
               << " fnv_vs_exact_diffs=" << fnv_vs_exact_diffs
               << " perm_diffs=" << perm_diffs

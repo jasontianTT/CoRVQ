@@ -1,6 +1,5 @@
-// Export unmodified upstream CAST c53ac13 LLVM IR for Experiment B:
-//   mode="runtime": MatrixLoadMode::StackLoadMatElems, zeroTol=1e-8, oneTol=0.0 (compile-once dynamic!)
-//   mode="const":   MatrixLoadMode::UseMatImmValues,   zeroTol=1e-8, oneTol=1e-8 (constant-folded!)
+// Generate CAST c53ac13 IR with runtime or constant coefficients.
+// Both modes use zeroTol=1e-8. Only the constant mode specializes values near one.
 #include "cast/CPU/CPUKernelManager.h"
 #include "llvm/IR/Verifier.h"
 #include "llvm/Passes/OptimizationLevel.h"
@@ -59,7 +58,7 @@ int main(int argc, char** argv) {
     cfg.usePDEP = false;
     cfg.zeroTol = 1e-8;
     if (mode == "runtime") {
-      cfg.oneTol = 0.0;  // Keep all structurally-nonzero entries dynamically loaded from float* mat!
+      cfg.oneTol = 0.0;  // Load coefficients near one at runtime.
       cfg.matrixLoadMode = cast::MatrixLoadMode::StackLoadMatElems;
     } else if (mode == "const") {
       cfg.oneTol = 1e-8;

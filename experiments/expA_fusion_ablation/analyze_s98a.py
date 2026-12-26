@@ -1,4 +1,4 @@
-"""Analyze Campaign S98-A (Unified Stage-1 Five-Policy Stage-2 Real-Silicon Ablation + Amortization + Exact Fidelity)."""
+"""Compare fusion policies using paired ABBA timings and per-circuit preparation costs."""
 import json
 import math
 import pathlib
@@ -25,16 +25,44 @@ def gm(xs):
 
 
 def analyze_jsonl(path: pathlib.Path, label: str):
-    recs = [json.loads(l) for l in path.read_text().splitlines() if l.strip()]
-    metas = [r for r in recs if r["schema"] == "s98a-policy-meta"]
-    adms = [r for r in recs if r["schema"] == "s98a-admission"]
-    obs = [r for r in recs if r["schema"] == "s98a-obs"]
+    width, threads_list = {"k230_vlen128": (128, (1,)), "rv2_vlen256": (256, (1, 4))}[label]
+    records = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    n = len(threads_list)
+    if not records or records[-1] != {"schema": "s98a-summary", "vlen_bits": width, "cases": 29,
+                                      "admissions": 145 * n, "observations": 3480 * n, "correct": True}:
+        raise ValueError(f"{label}: missing or inconsistent fusion summary")
+    rows = records[:-1]
+    metas = [r for r in rows if r["schema"] == "s98a-policy-meta"]
+    adms = [r for r in rows if r["schema"] == "s98a-admission"]
+    obs = [r for r in rows if r["schema"] == "s98a-obs"]
+    if (len(rows), len(metas), len(adms), len(obs)) != (145 + 3625 * n, 145, 145 * n, 3480 * n):
+        raise ValueError(f"{label}: unexpected fusion record counts")
+    if len({r["boot_id"] for r in rows}) != 1 or any(r["vlen_bits"] != width for r in rows):
+        raise ValueError(f"{label}: inconsistent boot or vector length")
 
+    # The sham reuses the baseline plan. Only the other four pairs need new plans.
+    pairs = ("f3_sham", "f4_no_gate", "f4_nnz64", "f4_nnz32", "f4_k4")
     meta_map = {(m["id"], m["policy"]): m for m in metas}
-    threads_list = sorted({o["threads"] for o in obs})
+    circuits = {m["id"] for m in metas}
+    plans = {(c, p) for c in circuits for p in ("f3", *pairs[1:])}
+    if len(circuits) != 29 or set(meta_map) != plans:
+        raise ValueError(f"{label}: expected five plans for each of 29 circuits")
+    if {(a["id"], a["policy"], a["threads"]) for a in adms} != {
+            (c, p, t) for c, p in plans for t in threads_list} or not all(a["correct"] is True for a in adms):
+        raise ValueError(f"{label}: missing, duplicate or failed admission")
+    seen = set()
+    for o in obs:
+        key = (o["id"], o["threads"], o["pair"], o["block"], o["position"])
+        if (key in seen or o["id"] not in circuits or o["threads"] not in threads_list
+                or o["block"] not in range(6) or o["position"] not in range(4)
+                or o["pair"] not in range(5) or o["right"] != pairs[o["pair"]] or o["left"] != "f3"
+                or o["mode"] != ("f3" if o["position"] in (0, 3) else o["right"])
+                or o["correct"] is not True or not 0 < o["execute_ns"] < math.inf):
+            raise ValueError(f"{label}: invalid or duplicate ABBA observation {key}")
+        seen.add(key)
 
     print(f"\n==================== {label} ({path.name}) ====================")
-    print(f"Records: metas={len(metas)}, admissions={len(adms)} (100% pass={all(a['correct'] for a in adms)}), obs={len(obs)}")
+    print(f"Records: metas={len(metas)}, admissions={len(adms)} (all passed={all(a['correct'] for a in adms)}), obs={len(obs)}")
     print(f"Measured FP32 vs unfused FP32 ref ({len(adms)} checks): "
           f"max_abs={max(a['max_abs_f32'] for a in adms):.3e}, "
           f"max_l2={max(a['l2_err_f32'] for a in adms):.3e}, "
@@ -83,7 +111,7 @@ def analyze_jsonl(path: pathlib.Path, label: str):
                 ins_ratios_cp[(cid, pol)].append(math.sqrt((iv[0] * iv[3]) / (iv[1] * iv[2])))
 
         cids_all = sorted({m["id"] for m in metas})
-        print(f"\n--- Threads = {thr}T (29 circuits, UNIFIED Stage-1 F=3 inputs) ---")
+        print(f"\n--- Threads = {thr}T (29 circuits, shared stage-1 F=3 inputs) ---")
         thr_res = {"policies": {}, "per_circuit": {}}
 
         for pol in ("f3", "f3_sham", "f4_no_gate", "f4_nnz64", "f4_nnz32", "f4_k4"):
@@ -108,7 +136,7 @@ def analyze_jsonl(path: pathlib.Path, label: str):
                 sr = [gm(ratios_cp[(c, pol)]) for c in sub]
                 coh_res[coh] = round(gm(sr), 4)
                 coh_strs.append(f"{coh}={gm(sr):.3f}x")
-            # E2E N=1 (prep + exec) speedup over f3!
+            # E2E N=1 (prep + exec) speedup over f3.
             if pol != "f3_sham":
                 e2e1 = [((meta_map[(c, "f3")]["prep_total_ns"] + gm(exec_by_cm[(c, "f3")])) /
                          (meta_map[(c, pol)]["prep_total_ns"] + gm(exec_by_cm[(c, pol)]))) for c in cids_all]
@@ -127,7 +155,7 @@ def analyze_jsonl(path: pathlib.Path, label: str):
                 "by_cohort": coh_res,
             }
 
-        # Exact per-circuit same-batch amortization (F=3 vs CoRVQ-Fuser k<=4) + best policy per circuit!
+        # Exact per-circuit same-batch amortization (F=3 vs CoRVQ-Fuser k<=4) and best execution policy.
         print(f"\n  Per-circuit same-batch amortization (F=3 vs f4_k4) & policy wins ({thr}T):")
         wins = defaultdict(int)
         for c in cids_all:
@@ -173,23 +201,20 @@ def analyze_jsonl(path: pathlib.Path, label: str):
 
 def main():
     summary = {}
-    inputs = [
-        ("k230_vlen128", RES / "raw/k230_s98a_live_fuser5.jsonl", HERE / "results/k230_s98a_measure/raw.jsonl"),
-        ("rv2_vlen256", RES / "raw/rv2_s98a_live_fuser5.jsonl", HERE / "results/rv2_s98a_measure/raw.jsonl"),
-    ]
-    for brd, p_art, p_leg in inputs:
-        p = p_art if p_art.exists() else p_leg
-        if not p.exists():
-            raise FileNotFoundError(f"Missing S98A raw JSONL for {brd}: {p_art}")
-        summary[brd] = analyze_jsonl(p, brd)
+    for board, label in (("k230", "k230_vlen128"), ("rv2", "rv2_vlen256")):
+        summary[label] = analyze_jsonl(RES / f"raw/{board}_s98a_live_fuser5.jsonl", label)
+    if summary["k230_vlen128"]["by_threads"]["1T"]["per_circuit"].keys() != (
+            summary["rv2_vlen256"]["by_threads"]["1T"]["per_circuit"].keys()):
+        raise ValueError("Fusion circuit IDs differ between boards")
     archived = RES / "S98A_fuser5_summary.json"
     if "--write" in sys.argv:
         archived.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
         print(f"\nWrote {archived}")
     else:
         ref = json.loads(archived.read_text(encoding="utf-8"))
-        assert ref == json.loads(json.dumps(summary)), "Recomputed S98A summary differs from archived S98A_fuser5_summary.json!"
-        print(f"\nVERIFIED: Recomputed S98A raw ABBA summary matches {archived.name} 100%.")
+        if ref != json.loads(json.dumps(summary)):
+            raise ValueError(f"Recomputed results differ from {archived.name}")
+        print(f"Matched {archived.name}")
 
 
 if __name__ == "__main__":

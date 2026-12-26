@@ -1,7 +1,6 @@
-// Campaign S98-B: Live-Silicon 100-Step Dynamic-Coefficient Parameter Sweep
-// Comparing B1 (constant-folded CAST RVV port), B2 (UPSTREAM CAST c53ac13 compile-once runtime-coefficient
-// RVV port), B3 (CoRVQ compile-free full re-prepare), and B4 (CoRVQ structure-guarded plan cache)
-// across Hubbard fSim (16Q) and MaxCut QAOA p=4 (16Q), including 10 structural-boundary parameter steps!
+// Sweep 100 parameter settings on Hubbard fSim and MaxCut QAOA.
+// B1 measures the constant CAST kernel at step zero. B2 uses runtime
+// coefficients. B3 prepares each plan afresh and B4 checks for reuse.
 #include <algorithm>
 #include <chrono>
 #include <cmath>
@@ -405,7 +404,7 @@ int main(int argc, char** argv) {
           step_params.push_back(arr);
         }
       }
-      // In verify mode, test first 6 continuous + last 6 boundary steps!
+      // In verify mode, test first 6 continuous + last 6 boundary steps.
       std::vector<unsigned> run_indices;
       if (action == "verify") {
         for (unsigned i = 0; i < 6; ++i) run_indices.push_back(i);
@@ -429,7 +428,7 @@ int main(int argc, char** argv) {
       RefSim::StateSpace ref_ss(1);
       auto ref = ref_ss.Create(n);
 
-      // Step 0 warmup & B1 (constant-folded CAST step 0) execution measurement!
+      // Step 0 warmup & B1 (constant-folded CAST step 0) execution measurement.
       {
         auto g0 = InstantiateGates(tpl, step_params[0].data(), ws.is_hubbard);
         auto f0 = Fuser::FuseGates(p3, n, g0, true);
@@ -479,7 +478,7 @@ int main(int argc, char** argv) {
         fflush(stdout);
       }
 
-      // Now run full 100-step parameter sweep across B2 (CAST runtime compile-once), B3 (CoRVQ re-prepare), B4 (CoRVQ guarded cache)!
+      // Now run full 100-step parameter sweep across B2 (CAST runtime compile-once), B3 (CoRVQ re-prepare), B4 (CoRVQ guarded cache).
       std::vector<CachedOp> b4_cache;
       uint64_t b2_fuse_tot = 0, b2_exec_tot = 0, b2_conv_tot = 0;
       uint64_t b3_fuse_tot = 0, b3_cls_tot = 0, b3_exec_tot = 0;
@@ -590,7 +589,7 @@ int main(int argc, char** argv) {
             ++step_hits;
             co.matrix.assign(fg.matrix.begin(), fg.matrix.end());
             if (co.univ3_id >= 0 && co.exact_cls < 0) {
-              // Fast O(1) conjugation P^T U P directly using cached basis permutation!
+              // Apply the cached basis permutation to the current matrix.
               if (co.perm_matrix.size() != 128) co.perm_matrix.resize(128);
               for (unsigned u = 0; u < 8; ++u) {
                 unsigned pu = co.perm[u];

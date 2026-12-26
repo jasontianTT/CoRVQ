@@ -136,7 +136,7 @@ def make_figure8():
         ax1.text(xp[3], max(v_k1[3] + err_k1[1][3], v_r1[3] + err_r1[1][3], v_r4[3] + err_r4[1][3]) + 0.035, "1.07–1.08×", ha="center", va="bottom",
                  fontsize=5.5, fontweight="bold", color=ms.TEAL_DK)
 
-        ax1.annotate("1.30× fSim", (xp[3], v_fsim_r1[3]), xytext=(xp[2] - 0.05, 1.38),
+        ax1.annotate(f"{v_fsim_r1[3]:.2f}× fSim", (xp[3], v_fsim_r1[3]), xytext=(xp[2] - 0.05, 1.38),
                      ha="center", va="center", fontsize=5.55, fontweight="bold", color=ms.VIOLET_DK,
                      arrowprops=dict(arrowstyle="-|>,head_width=0.16,head_length=0.25", lw=0.7, color=ms.VIOLET))
         ax1.set_xticks(xp); ax1.set_xticklabels(pol_lbls, fontsize=5.55)
@@ -176,7 +176,7 @@ def make_figure8():
         ]:
             ax2.text(1220, y_end, txt, ha="left", va="center", fontsize=5.1, fontweight="bold", color=col, linespacing=1.12)
 
-        ax2.annotate("GM: 1.06× @ 100", (100, gm100_r1), xytext=(6, 1.155),
+        ax2.annotate(f"GM: {gm100_r1:.2f}× @ 100", (100, gm100_r1), xytext=(6, 1.155),
                      fontsize=5.45, fontweight="bold", color=ms.CORAL_DK,
                      arrowprops=dict(arrowstyle="-|>,head_width=0.16,head_length=0.25", lw=0.7, color=ms.CORAL,
                                      connectionstyle="arc3,rad=-0.10"), zorder=6)

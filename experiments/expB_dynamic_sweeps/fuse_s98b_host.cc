@@ -1,5 +1,4 @@
-// Host helper: fuse a .qsim circuit at F = 3 via qsim::MultiQubitGateFuser and dump hex-exact matrices
-// for upstream CAST c53ac13 IR export (guaranteeing 100% bit-exact Stage-1 operator alignment with target!).
+// Export the host fuser's three-qubit matrices for the CAST IR generator.
 #include <cstdint>
 #include <cstdio>
 #include <cstring>

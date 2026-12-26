@@ -1,5 +1,5 @@
-// Campaign S98-C: Live OrangePi RV2 8-Core Fixed-Budget Multi-Job Co-Scheduling Throughput
-// Compares 1x8T, 2x4T, 4x2T, and 8x1T across 8 identical circuit evaluations with strict disjoint core pinning!
+// Partition eight RV2 cores among 1, 2, 4 or 8 workers.
+// Each round runs 32 VQE jobs, 16 multiplier jobs or 8 jobs for a larger circuit.
 #include <algorithm>
 #include <chrono>
 #include <cmath>

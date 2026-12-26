@@ -2,6 +2,7 @@
 from collections import defaultdict
 import json
 import math
+from statistics import correlation
 import pathlib
 import sys
 import matplotlib
@@ -372,46 +373,58 @@ def make_figure5():
 
 
 # Figure 6 — Component size and scaling
+def spearman(xs, ys):
+    def ranks(values):
+        # Assign equal observations the mean of their ranks.
+        return [sum(y < x for y in values) + (values.count(x) + 1) / 2 for x in values]
+    return correlation(ranks(xs), ranks(ys))
+
+
 def parse_s83_59_circuits():
+    # The 23 repeated circuits have three-boot summaries. The other 36
+    # constructed circuits have first-boot ABBA observations.
     res = {}
     for cid, d in DET23.items():
         r_safe = d["m1_over_spansafe_gm"]
-        r_fix = r_safe / d["corvq_over_spansafe_gm"]
-        res[cid] = (r_fix, r_safe)
+        res[cid] = (r_safe / d["corvq_over_spansafe_gm"], r_safe)
 
     raw_p = PD / "k230_boot1_59circuits_raw.jsonl"
-    by_blk = defaultdict(dict)
+    blocks = defaultdict(dict)
     for ln in raw_p.read_text(encoding="utf-8").splitlines():
         if not ln.strip():
             continue
         r = json.loads(ln)
-        if r.get("schema") == "s83-obs":
-            by_blk[(r["id"], r["left"], r["right"], r["block"])][r["position"]] = r["execute_ns"]
-    by_pair = defaultdict(list)
-    for (cid, l, rt, _), pm in by_blk.items():
-        by_pair[(cid, l, rt)].append(math.sqrt((pm[0] * pm[3]) / (pm[1] * pm[2])))
+        if r["schema"] != "s83-obs" or r["left"] != "component_m1":
+            continue
+        key = (r["id"], r["right"], r["block"])
+        pos = r["position"]
+        if pos in blocks[key] or pos not in range(4) or r["correct"] is not True:
+            raise ValueError(f"Invalid K230 observation {key}, position {pos}")
+        blocks[key][pos] = r["execute_ns"]
 
-    for cid in {c for (c, _, _) in by_pair}:
-        r_safe = gmean(by_pair[(cid, "component_m1", "corvq_span_safe")]) if (cid, "component_m1", "corvq_span_safe") in by_pair else None
-        r_fix = gmean(by_pair[(cid, "component_m1", "corvq_fixed")]) if (cid, "component_m1", "corvq_fixed") in by_pair else None
-        if r_safe is None:
-            for (c2, l, rt), vs in by_pair.items():
-                if c2 == cid and l == "component_m1" and "span" in rt:
-                    r_safe = gmean(vs)
-                elif c2 == cid and l == "component_m1" and "fixed" in rt:
-                    r_fix = gmean(vs)
-        if r_safe is not None and r_fix is None:
-            for (c2, l, rt), vs in by_pair.items():
-                if c2 == cid and l == "corvq_fixed" and "span" in rt:
-                    r_fix = r_safe / gmean(vs)
-        if r_safe is not None and r_fix is not None:
-            res[cid] = (r_fix, r_safe)
+    extra = {cid for cid, _, _ in blocks}
+    if len(res) != 23 or len(extra) != 36 or extra.intersection(res):
+        raise ValueError("Expected disjoint sets of 23 and 36 circuits for Figure 6")
+    for cid in sorted(extra):
+        speeds = []
+        for mode in ("corvq_fixed", "corvq_span_safe"):
+            ratios = []
+            for b in range(10):
+                pm = blocks[cid, mode, b]
+                if len(pm) != 4:
+                    raise ValueError(f"Incomplete K230 block {cid}/{mode}/{b}")
+                ratios.append(math.sqrt(pm[0] * pm[3] / (pm[1] * pm[2])))
+            speeds.append(gmean(ratios))
+        res[cid] = tuple(speeds)
     return res
 
 
 def make_figure6():
     k230_struct = {r["id"]: r for r in STRUCT_59 if r["board"] == "k230" and r["threads"] == 1}
     sp59 = parse_s83_59_circuits()
+    if set(k230_struct) != set(sp59):
+        raise ValueError("Figure 6 structure and timing IDs differ")
+    rho = spearman([k230_struct[c]["eligible_share"] for c in DET23], [sp59[c][1] for c in DET23])
 
     fam_bins = defaultdict(lambda: {"M4": 0, "M2": 0, "fb": 0, "tot": 0})
     for cid, sr in k230_struct.items():
@@ -481,8 +494,6 @@ def make_figure6():
         xs_all, ys_safe_all = [], []
         seen_lbl = set()
         for cid, sr in sorted(k230_struct.items()):
-            if cid not in sp59:
-                continue
             r_fix, r_safe = sp59[cid]
             elig = 100.0 * sr["eligible_share"]
             fk = "public" if sr["cohort"] == "public" else ("qaoa" if "qaoa" in cid else ("pair" if "pair" in cid else "grid"))
@@ -500,17 +511,17 @@ def make_figure6():
         ax_b.scatter([], [], marker="o", s=16, facecolor="white", edgecolor=ms.SLATE, linewidths=0.8, label="Fixed CoRVQ")
 
         # Summary statistics
-        ax_b.text(0.03, 0.94, "Spearman ρ = 0.87\n(23-circuit Span-Safe)", transform=ax_b.transAxes,
+        ax_b.text(0.03, 0.94, f"Spearman ρ = {rho:.2f}\n(23-circuit Span-Safe)", transform=ax_b.transAxes,
                   ha="left", va="top", fontsize=5.85, color=ms.SLATE, linespacing=1.25)
 
         for cid, txt, tx, ty, rad in [
-            ("multiplier_n15--multiplier_n15", "mul-15 (1.46×)", 54.0, 1.494, -0.05),
-            ("bv_n14--bv_n14", "bv-14 (1.44×)", 39.0, 1.434, 0.04),
-            ("qft_n18--qft_n18", "qft-18 (1.44×)", 41.0, 1.376, -0.10),
+            ("multiplier_n15--multiplier_n15", "mul-15", 54.0, 1.494, -0.05),
+            ("bv_n14--bv_n14", "bv-14", 39.0, 1.434, 0.04),
+            ("qft_n18--qft_n18", "qft-18", 41.0, 1.376, -0.10),
         ]:
             ex = 100.0 * k230_struct[cid]["eligible_share"]
             _, sy = sp59[cid]
-            ax_b.annotate(txt, (ex, sy), xytext=(tx, ty), fontsize=6.0, fontweight="bold", color=ms.CORAL_DK,
+            ax_b.annotate(f"{txt} ({sy:.2f}\u00d7)", (ex, sy), xytext=(tx, ty), fontsize=6.0, fontweight="bold", color=ms.CORAL_DK,
                           arrowprops=dict(arrowstyle="-", lw=0.65, color=ms.CORAL_MD, connectionstyle=f"arc3,rad={rad}"), zorder=5)
 
         ax_b.set_xlim(-4, 105); ax_b.set_ylim(0.97, 1.535)

@@ -1,5 +1,5 @@
-// Campaign S98-A: Unified Stage-1 Five-Policy Stage-2 Four-Qubit Fusion Ablation
-// + Per-Circuit Preparation Breakdown + Exact Measured L2 / State Fidelity + PMU Instret
+// Start all five fusion policies from the same three-qubit schedule.
+// Record preparation, state error and paired execution timings separately.
 #include <algorithm>
 #include <chrono>
 #include <cmath>
@@ -276,7 +276,7 @@ struct Stage1Node {
   bool active = true;
 };
 
-// Five unified Stage-2 policies sharing IDENTICAL Stage-1 F = 3 inputs & disjoint-support guard!
+// Stage 2 uses a common disjoint-support check.
 enum PolicyKind : unsigned {
   kPolF3 = 0,
   kPolF3Sham = 1,
@@ -639,7 +639,7 @@ int main(int argc, char** argv) {
 
       bool have_ref64 = true;
 #ifdef R10_K230
-      have_ref64 = (n <= 18);  // Stay well inside K230 RT-Smart 32 MiB heap!
+      have_ref64 = (n <= 18);  // Limit reference storage on the 32 MiB K230 heap.
 #endif
       std::vector<double> ref64_vec;
       if (have_ref64) {
@@ -680,7 +680,7 @@ int main(int argc, char** argv) {
           ExecuteSpanSafeFP32(threads, n, progs[m], sim32, state32, data, lanes);
         };
 
-        // Admission + exact measured L_inf, L_2, norm drift, and state fidelity!
+        // Compare against the unfused state.
         for (unsigned m = 0; m < kNumModes; ++m) {
           if (m == kPolF3Sham) continue;
           InitStateParallel(threads, data, amplitudes);

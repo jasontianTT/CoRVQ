@@ -1,19 +1,89 @@
-# CoRVQ results and data sources
+# How to check the results
 
-Each row identifies the hardware, comparison, and data behind a result in the paper. Paths are relative to the repository root.
+Run `python reproduce.py` from the repository root. Use `--verbose` for individual policies, workloads and job configurations. The C numbers below refer to results in the paper.
 
-| Claim ID | Headline Value | Exact Scope / Platform / Precision / Threads | Cohort / Denominator | Baseline & Comparison Direction | Timing Definition & Estimator | Repository Evidence File | Manuscript Location |
-|---|---|---|---|---|---|---|---|
-| **C-01** | `0 / 1,930` vector stack spills (`251,087` RVV insts) | GCC 15 `-O3 -march=rv64gcv`, FP32 + FP64 compiled RV64GCV kernel objects | `1,930` compiled CoRVQ kernel functions (`1,210` exact 3Q, `178` 21-part 3Q, `12` dense FP64 `h≤3`, `530` 64-part 4Q); positive control detects spills in `qsim_baselines.o` and unused `h>3, k>4` wrapper | Direct RISC-V ELF64 `.symtab`/`.text` instruction scan (`correctness/audit_1930_compiled_kernels.py`) | Exhaustive static binary scan | `results/static_audits/compiled_objects/*.o`, `results/static_audits/elf_spill_audit_1930_kernels.json` | §5.1 |
-| **C-02** | `32/32` (`24*` post-spill, `22` stack sites / `20` in-loop) → `29/32` (`0` spills) → `11/32` (`-62%`, `0` spills) | Clang/LLVM 19.1.1 `-O3`, `VLEN = 256`, FP32 (`bigadder-18` registry op #75, targets `{2,3,11}`, `k=4`) | Representative operator + 57 first-eligible 3Q operators across 59 primary circuits (`52/57` lower peak liveness at `VLEN = 256`, `0` inner-loop spills; `45/57` at `128` bits; `22/32` whole-input M1 fits M2) | Unchunked CAST `B1` vs. loop-chunked CAST vs. component-local writeback | Static LLVM MIR/ASM register-liveness & stack-site trace | `results/plotting_data/r17_static_liveness_result.json`, `results/plotting_data/bigadder18_*_trace.json`, `results/static_audits/machine_audit_op75.json` | Table 1, Fig. 4a, §5.1 |
-| **C-03** | `1.25× [1.18, 1.33]` (K230 1T FP32), `1.22×` (RV2 1T FP32), `1.18×` (K230 1T FP64), `1.16×` (RV2 1T FP64) | Live Canaan K230 (`128b`, `1T`) & OrangePi RV2 (`256b`, `1T`), `F = 3` | Public-14 QASMBench cohort (equal-circuit geometric mean) | CoRVQ-Span-Safe vs. matched Component M1 (`t_M1 / t_SpanSafe`) | Prepared-circuit execution (`steady_clock`), paired ABBA blocks (4,000-resample circuit bootstrap 95% CIs) | `results/S83_k230_3boot_summary.json`, `results/S84_k230_fp64_univ_summary.json`, `results/S85_rv2_headline_tables.json` | Abstract, Fig. 5a, Fig. 7a, Table 6, §5.1, §5.5 |
-| **C-04** | `1.00×` → `1.13×` (`1.18×` Univ) → `1.25×` (`-32.4%` K230 / `-31%` RV2 retired insts) | Live K230 1T FP32 (`F = 3`), `rdinstret` CSR & RV2 `perf_event_open` | Public-14 cohort (`21` isolated operators for Whole-input M1 check; `14` public circuits for grouping & Span-Safe ablation) | Whole-input M1 → Component M1 (`1.00×`) → Indexed M2/M4 (`1.13×`) / Univ (`1.18×`) → Span-Safe (`1.25×`) | Prepared-circuit paired ABBA execution & hardware PMU retired-instruction ratio | `results/S83_k230_3boot_summary.json`, `results/S84_k230_fp64_univ_summary.json`, `results/S85_rv2_headline_tables.json` | Fig. 4b, Fig. 5a, Table 6, §5.1 |
-| **C-05** | `3.50×` (K230 1T FP32), `4.45×` (RV2 1T FP32), `1.95×` (K230 1T FP64), `2.83×` (RV2 1T FP64) | Live K230 (`1T SequentialFor`) & RV2 (`1T–8T OpenMP`), `F = 3` | Public-14 cohort (`13.3×` K230 / `21.7×` RV2 1T retired-instruction ratio) | CoRVQ-Span-Safe vs. GCC 15 Google `qsim` (`t_qsim / t_CoRVQ`) | Prepared-circuit paired ABBA execution geometric mean | `results/S83_k230_3boot_summary.json`, `results/S84_k230_fp64_univ_summary.json`, `results/S85_rv2_headline_tables.json` | Fig. 5c, Fig. 7b, Table 6, §5.1, §5.5 |
-| **C-06** | `0.97× [0.82, 1.15]` pure (`1.05× [0.89, 1.23]` w/ conv.) on K230 1T; `1.20× [1.04, 1.41]` pure (`1.25× [1.08, 1.47]` w/ conv.) on RV2 1T | Live K230 (`128b` `1T`) & RV2 (`256b` `1T–8T`), FP32, `F = 3` | Public-14 cohort (Adapted CAST rewrites `72.6%–90.4%` of eligible 3Q occurrences; `1.10×` on `12` isolated ops, `1.03–1.04×` vs. chunked CAST / `1.12×` vs. unchunked `B1` on `14` circuits) | CoRVQ-Span-Safe vs. Adapted CAST (`c53ac13`, Clang/LLVM 19.1.1 `-O3`) | Pure kernel execution vs. execution including first/last parallel Pack/Unpack layout conversion | `results/S83_k230_3boot_summary.json`, `results/S85_rv2_summary.json`, `results/static_audits/circuit_adaptation_coverage_59circuits.json` | Fig. 5b, Fig. 7b, Table 6, §4.1, §5.1, §5.5 |
-| **C-07** | Spearman `ρ = 0.870` (K230), `ρ = 0.884` (RV2) on 23-circuit set (`0.606` / `0.725` on Public 14) | Live K230 1T & RV2 1T, FP32, `F = 3` | 23-circuit comparison set (`14` Public + `9` seed-1 constructed); Fig. 6b plots all `59` primary circuits on K230; Table 3 static FP64 census (`4,567` 65-circuit `F = 3` ops) | Disconnected operator share (`k ≤ 6`) vs. Span-Safe speedup over Component M1; harmonic predictor Eq. (4) (`s_M2 = 1.27, s_M4 = 1.48`) | Spearman rank correlation `ρ` and harmonic-model substitution error (`~0.81%–0.83%` constructed, `5.6%` `rxy+cp`, `-15.2%` Hubbard fSim) | `results/S83_k230_3boot_summary.json`, `results/S85_rv2_summary.json`, `results/plotting_data/structure_inputs_59circuits.json` | Table 3, Fig. 6, Eq. (4), §4.2, §5.2 |
-| **C-08** | `1.44–1.51×` vs. M1 (`1.85–1.90×` vs. 137-class) on Hubbard fSim; `1.24–1.29×` vs. M1 (`1.00×` vs. 137-class) on `rxy+cp` | Live K230 1T & RV2 1T, FP32, `F = 3` | 6 post-freeze unseen continuous-angle circuits (`3` Hubbard fSim + `3` `rxy+cp`, `12–18` qubits) | CoRVQ-Span-Safe / 21-partition Univ vs. Component M1 and vs. frozen 137-class exact library (`68` `rxy+cp` 3Q ops all hit 137-class) | Prepared-circuit paired ABBA execution geometric mean | `results/S84_k230_fp64_univ_summary.json`, `results/S85_rv2_headline_tables.json` | Table 3, §5.5 |
-| **C-09** | `1.08× [1.04, 1.12]` (K230 1T), `1.08× [1.04, 1.13]` (RV2 1T), `1.07× [1.03, 1.13]` (RV2 4T); `0` `k>4` fallbacks (`567` wide 4Q ops); raw-stream `5.52×` / `4.04×` cliff (`5.93×` / `4.35×` recovery) | Live K230 1T & RV2 1T/4T, FP32 | 29-circuit FP32 suite from shared Stage-1 `F = 3` schedules (`2,868` ops; `16` merged circuits, `11/16` break even at `N* ≤ 5` at 1T, `9/16` at RV2 4T); raw-stream `F = 4` cliff on Public 14 (`2,180` → `5,376` ops, `37` fallbacks) | Five Stage-2 policies (`F = 3`, ungated `F = 4`, `NNZ ≤ 64`, `NNZ ≤ 32`, CoRVQ-Fuser `k ≤ 4`) + separate `S86` raw-stream `F = 4` cliff | Paired ABBA execution geometric mean with 4,000-resample 29-circuit bootstrap 95% CIs; multi-run amortization Eq. (5) | `results/S98A_fuser5_summary.json`, `results/raw/k230_s98a_live_fuser5.jsonl`, `results/raw/rv2_s98a_live_fuser5.jsonl`, `results/S86_fusion_cliff_summary.json` | Abstract, Table 4, Eq. (5), Fig. 8, §5.3 |
-| **C-10** | `1.33–2.25×` (`1.63–2.81×` w/ IR export) across 100-step sweeps: RV2 fSim `2.25×`, RV2 QAOA `1.60×`, K230 fSim `1.33×` (`0.99×`/step, `N* ≈ 3,809`), K230 QAOA `1.58×` | Live OrangePi RV2 (`256b` `1T`) & Canaan K230 (`128b` `1T`), FP32, `F = 3`, 100 steps (`90` continuous + `10` boundary) | `fSim-16` (`61` ops) & `QAOA-16` (`53` ops), `400` live steps per mode (`B2`, `B3`, `B4`), bitwise `memcmp` `B3 == B4` & `1 − F ≤ 4.52×10⁻¹³` | Guarded CoRVQ (`B4`, exact 32-byte scalar-category signature) vs. compile-once runtime-coefficient CAST (`B2`, `1.55–2.86 s` step-0 LLVM `-O3` build) and uncached CoRVQ (`B3`, `0.28%–1.79%` gain) | Cumulative 100-step measured stage time `T_B2(100) / T_B4(100)` | `results/S98B_dynamic_summary.json`, `results/S98B_host_compile.json`, `results/raw/k230_s98b_live_100steps.jsonl`, `results/raw/rv2_s98b_live_100steps.jsonl` | Abstract, Table 5, Fig. 9, §3.5, §5.4 |
-| **C-11** | `228` `w128/w256` CAST `B2` LLVM IR modules (`61` fSim, `53` QAOA per width); omitted step-0 slots `≤ 3.58×10⁻⁸` under `-ffp-contract=fast` | Unmodified CAST `c53ac13` `StackLoadMatElems` IR (`zeroTol = 10⁻⁸`), Clang/LLVM 19.1.1 `-O3` | All `228` `.ll` modules × `100` parameter steps + `400` live `B2` state checks (`max \\|Δψ\\| ≤ 5.36×10⁻⁷`) | Static `%p.mat.arg` float-load coverage & zero hardcoded `fmul` literals (`correctness/audit_cast_b2_ir_100steps.py`) | Exact slot-by-slot LLVM IR scan & 100-step replay | `experiments/expB_dynamic_sweeps/generated/ir_*/*.ll`, `correctness/b2_100step_rv64_support.json` | §4.1, Table 5 |
-| **C-12** | `855/855` QEMU checks (`VLEN` ∈ `{128, 256, 512}`); `435/435` 4Q FP32 & `410/410` FP64 (`1−F < 5.75×10⁻¹²`); sham `[0.98, 1.02]` (`227/228` K230, `56/58` K230 FP32/64, `48/52` RV2 8T) | Canaan K230, OrangePi RV2, & single-ELF `qemu-riscv64` (`128/256/512` bits) | 68 evaluated circuits (`410` omits `5` `n ≥ 19` circuits × `5` policies on K230 due to 32 MiB RT-Smart heap); vector-loop ratios match to two decimals at equal `L = VLEN / SEW` | Unfused FP32/FP64 `qsim` references; same-path sham controls `\\|ln r_i\\| ≤ 0.02` (all observations retained without outlier removal) | Component-wise `max \\|Δψ\\|`, L2 error, norm drift, infidelity `1 − F`, and exact QEMU vector-loop counts | `results/QEMU_multi_vlen_and_static_summary.json`, `results/S83_k230_3boot_summary.json`, `results/S84_k230_fp64_univ_summary.json`, `results/S85_rv2_summary.json`, `results/S98A_fuser5_summary.json` | §4.3, §5.3, §5.5 |
-| **C-13** | `19.65×` L1 (`8×1T` vs. `1×8T`, `11.7 → 4.5 ms`), `1.28×` cluster-L2 (`2×4T`, `815.1 c/s` vs. `0.31×` at `8×1T`), `0.96–1.04×` DRAM flat (`7.7–8.1×` latency); `5.26 / 5.72 GB/s` (`92.0%` at 1T) | Live 8-core OrangePi RV2 (`2×` 4-core `512 KiB` L2 clusters, 1-ch LPDDR4X), FP32, `F = 3` | 5 representative circuits (`vqe-uccsd-8`, `multiplier-15`, `qft-18`, `qram-20`, `QAOA-20`), 5 synchronized barrier rounds after 1 warmup round (`100` runs) | Disjoint worker×OpenMP core partitions (`1×8T`, `2×4T`, `4×2T`, `8×1T`) of the same CoRVQ engine; `48 MiB` STREAM-Triad & `32 MiB` State-RW bandwidth probes | 5-round median aggregate throughput (`circuits/s`, batch makespan incl. state zeroing) & mean per-job latency (`ms`) | `results/S98C_multijob_summary.json`, `results/raw/rv2_s98c_live_multijob.jsonl`, `results/S85_rv2_headline_tables.json` | Table 2, Fig. 10, §5.5 |
+For a timing speedup, divide baseline time by CoRVQ time. A value below one favors the baseline. In an ABBA block the ratio is `sqrt((A0 × A3) / (B1 × B2))`. Each circuit has equal weight in the geometric mean. Throughput ratios in C-13 use jobs per second.
+
+## Prepared circuits and implementation choices
+
+### C-03 and C-04 · Component M1 and wider groups
+
+[Figure 5](figures_and_tables/figures/Figure5_ablation_baselines.png) compares prepared execution on 14 public circuits at fusion limit 3. At one thread the ratios over Component M1 are
+
+| Precision | K230, 128-bit vectors | RV2, 256-bit vectors |
+|---|---:|---:|
+| FP32 | 1.25× | 1.22× |
+| FP64 | 1.18× | 1.16× |
+
+[check_public_results.py](correctness/check_public_results.py) recomputes the K230 FP32 means from the rounded per-circuit ratios in [S83](results/S83_k230_3boot_summary.json). The three boot means are 1.2536, 1.2552 and 1.2524. The original public-circuit timing blocks for those boots are outside this release. The K230 interval [1.18, 1.33] in [the plotting script](figures_and_tables/scripts/make_s111_figs_4_to_7.py) resamples the 14 circuit summaries 4,000 times.
+
+On K230 FP32 the indexed, universal and Span-Safe variants give 1.13×, 1.18× and 1.25× against the same M1 baseline. These are separate comparisons. See [S83](results/S83_k230_3boot_summary.json), [S84](results/S84_k230_fp64_univ_summary.json) and [RV2 per-circuit results](results/S85_rv2_summary.json). The RV2 FP64 check uses [timing blocks](results/plotting_data/rv2_fp64_1t_raw.jsonl) for 1, 4 and 8 threads despite the historical filename.
+
+### C-05 and C-06 · qsim and adapted CAST
+
+For the same 14 circuits at one thread, qsim time divided by Span-Safe time is 3.50× and 1.95× on K230 (FP32 and FP64), and 4.45× and 2.83× on RV2. The GCC 15 qsim results come from [S84](results/S84_k230_fp64_univ_summary.json) and [S85](results/S85_rv2_summary.json). The RV2 FP64 comparison is also recomputed from the timing blocks.
+
+| Adapted CAST time / Span-Safe time, FP32 | Execution | Including layout conversion |
+|---|---:|---:|
+| K230, 1 thread | 0.97× [0.82, 1.15] | 1.05× [0.89, 1.23] |
+| RV2, 1 thread | 1.20× [1.04, 1.41] | 1.25× [1.08, 1.47] |
+
+On K230 the point estimate favors adapted CAST for execution alone. Including the initial pack and final unpack reverses the ordering. Both 95% intervals include one. [S83](results/S83_k230_3boot_summary.json) supplies the K230 ratios. [S85](results/S85_rv2_summary.json) supplies the RV2 intervals. [Adaptation coverage](results/static_audits/circuit_adaptation_coverage_59circuits.json) counts rewritten occurrences among eligible operators, with 1,454 of 2,002 on the public set.
+
+### C-07 and C-08 · Circuit structure
+
+[Figure 6](figures_and_tables/figures/Figure6_connectivity_scaling.png) combines 23 repeated K230 circuits from S83 with [36 additional first-boot circuits](results/plotting_data/k230_boot1_59circuits_raw.jsonl). The filename refers to the combined set. The plotted correlation uses the **23** repeated circuits, 14 public and nine constructed. Rank the [eligible share](results/plotting_data/structure_inputs_59circuits.json) and FP32 speedup over M1 using average ranks for ties. Spearman’s ρ is 0.870 on K230 and 0.884 on RV2. The public-only values are 0.606 and 0.725. Eligibility counts operator occurrences, without weighting by runtime.
+
+The separate six-circuit comparison covers three Hubbard fSim and three rxy+cp inputs. The single-thread FP32 speedups over M1 are 1.44–1.51× and 1.24–1.29× respectively. See the unseen groups in [S84](results/S84_k230_fp64_univ_summary.json) and [S85](results/S85_rv2_headline_tables.json).
+
+## Studies with board logs
+
+### C-09 · Fusion policy and reuse
+
+[Table 4 data](results/S98A_fuser5_summary.json) and [analysis](experiments/expA_fusion_ablation/analyze_s98a.py) use the same 29 circuits on [K230](results/raw/k230_s98a_live_fuser5.jsonl) and [RV2](results/raw/rv2_s98a_live_fuser5.jsonl). Each comparison has six ABBA blocks. Five policies share a three-qubit starting schedule. The extra sham pair repeats the baseline.
+
+| Component limit 4 vs. fusion limit 3 | Execution, 95% interval | One use including preparation |
+|---|---:|---:|
+| K230, 1 thread | 1.08× [1.04, 1.12] | 0.97× |
+| RV2, 1 thread | 1.08× [1.04, 1.13] | 0.94× |
+| RV2, 4 threads | 1.07× [1.03, 1.12] | 0.91× |
+
+[Figure 8b](figures_and_tables/scripts/make_s111_figs_8_to_10.py) resamples the 29 per-circuit speedups 4,000 times with NumPy seed 20261224. For reuse, the analysis evaluates `(P3 + N × T3) / (P4 + N × T4)` per circuit using preparation time P and execution time T. Of the 16 circuits with merges, 11 break even within five uses on each single-thread run and nine on RV2 at four threads. [Figure 8a](results/S86_fusion_cliff_summary.json) uses a separate 14-circuit study starting from the raw gate stream.
+
+### C-10 · Parameter updates
+
+[Table 5 data](results/S98B_dynamic_summary.json) combine [host compilation costs](results/S98B_host_compile.json) with [K230](results/raw/k230_s98b_live_100steps.jsonl) and [RV2](results/raw/rv2_s98b_live_100steps.jsonl) timings. The [analysis](experiments/expB_dynamic_sweeps/analyze_s98b.py) checks the ordered steps, stage totals, maximum errors and hit counts. Step 0 initializes the cache, steps 1–89 measure continuous updates and steps 90–99 cover boundary changes.
+
+- B1 projects repeated compilation from the step-0 LLVM build, step-0 execution and conversion, and mean B2 fusion time.
+- B2 uses runtime coefficients and one host build. B3 prepares a fresh CoRVQ plan at each step. B4 reuses plans after a guard check.
+- For 100 steps including one B2 LLVM build, B2 time divided by B4 time is 1.33× for fSim and 1.58× for QAOA on K230, and 2.25× and 1.60× on RV2. K230 fSim drops to 0.99× when the build is excluded. The JSON key prefix `b4_over_b2` denotes the speedup of B4, so B2 time is the numerator.
+
+The [board benchmark](experiments/expB_dynamic_sweeps/s98b_dynamic_bench.cc) compares B3 and B4 state vectors. The [guard test](correctness/test_guard_adversarial_9cases.cc) compares decisions, permutations and permuted matrices. Offline replay uses the saved checks and timings.
+
+### C-13 · Eight RV2 cores
+
+The [concurrent jobs analysis](experiments/expC_multicore_cosched/analyze_s98c.py) takes separate medians of five measured rounds for each circuit and partition. [Batch throughput](results/S98C_multijob_summary.json) includes state initialization. Each [recorded round](results/raw/rv2_s98c_live_multijob.jsonl) also gives mean job execution time excluding initialization, as defined by the [timers](experiments/expC_multicore_cosched/s98c_multijob_bench.cc).
+
+Eight single-thread workers deliver 19.65× the throughput of one eight-thread worker on VQE-8, but 0.31× on multiplier-15. The latter peaks at 815.08 circuits/s with two four-thread workers. The three larger circuits range from 0.96× to 1.04× across partitions. The [bandwidth measurements](results/S85_rv2_headline_tables.json) are separate probes.
+
+## Static checks and timing controls
+
+### C-01 and C-02 · Registers
+
+The [ELF scan](correctness/audit_1930_compiled_kernels.py) checks seven [kernel objects](results/static_audits/compiled_objects/) and one qsim control against the [saved report](results/static_audits/elf_spill_audit_1930_kernels.json). Among 251,087 vector instructions across 1,930 kernel functions, no vector load or store uses x2 or x8 as its base. Three control functions match. The scan cannot follow stack addresses copied into other registers.
+
+For bigadder-18 operator 75 at 256 bits, the [machine audit](results/static_audits/machine_audit_op75.json) and [liveness traces](results/plotting_data/) distinguish the 24-register post-spill peak of the unchunked schedule from the 29 and 11 registers used by the chunked and component schedules. The [57-operator comparison](results/plotting_data/r17_static_liveness_result.json) records lower peaks for 52 operators at 256 bits and 45 at 128 bits. Two have higher peaks at 128 bits. These are archived traces.
+
+### C-11 · Coefficient loads
+
+The [IR scan](correctness/audit_cast_b2_ir_100steps.py) compares 228 [CAST modules](experiments/expB_dynamic_sweeps/generated/) with [recorded coefficient maxima](correctness/b2_100step_rv64_support.json) across 100 steps. Each vector width has 61 fSim and 53 QAOA modules. Per width, 420 omitted QAOA scalar slots have nonzero maxima. The largest is approximately 3.582 × 10⁻⁸, below the 3.6 × 10⁻⁸ check threshold.
+
+### C-12 · Numerical checks and timing controls
+
+The [QEMU summary](results/QEMU_multi_vlen_and_static_summary.json) reports 855 admissions across three vector lengths. The fusion logs record 435 FP32 reference comparisons and 410 FP64 comparisons. Five larger K230 inputs lack FP64 comparisons across five policies.
+
+Same-path timing checks use `abs(log(ratio)) <= 0.02`. All observations remain in the summaries. Agreement with the stored results includes the failed controls.
+
+- K230 reports 227/228 in [S83](results/S83_k230_3boot_summary.json) and 28/29 for each precision in [S84](results/S84_k230_fp64_univ_summary.json).
+- [RV2 FP32](results/S85_rv2_summary.json) reports 52/52 at each of 1, 2 and 4 threads, and 48/52 at 8 threads. The four exceptions involve Ising-10, SAT-11 and VQE-8. See `sham_controls_fp32_by_threads`.
+- RV2 FP64 uses the median of ten block ratios for six gate probes and the geometric mean for 23 circuits. [Replay](correctness/check_public_results.py) finds 28/29 at 1 thread, 29/29 at 4 threads and 28/29 at 8 threads. The exceptions are `gate_block4_n20_q024` (1.04453, 1 thread) and `sat_n11--sat_n11` (0.95177, 8 threads).

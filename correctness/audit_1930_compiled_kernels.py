@@ -1,11 +1,7 @@
-"""Pure-Python RISC-V ELF64 static vector-spill auditor across all 1,930 compiled CoRVQ kernels.
+"""Scan the archived RV64GCV objects for vector loads and stores based on x2 or x8.
 
-Scans the compiled RV64GCV (-O3 -march=rv64gcv) object files under results/static_audits/compiled_objects/
-using only Python's standard struct module (no RISC-V cross-binutils required). Verifies:
-  - 1,930 compiled CoRVQ kernel functions (1,210 exact 3Q + 178 21-part 3Q + 12 dense FP64 h<=3 + 530 64-part 4Q)
-  - 251,087 RVV 1.0 vector instructions across CoRVQ kernels
-  - 0 vector stack-spill instructions (RVV vector load/store base rs1 in {sp(x2), fp(x8)}) in CoRVQ kernels
-  - Non-zero vector stack spills detected in compiled Google qsim baseline (qsim_baselines.o) as positive control
+This pattern can miss addresses formed in other registers. A match on x8
+does not establish that the compiler used it as a frame pointer.
 """
 import hashlib
 import json
@@ -80,8 +76,8 @@ def main():
         sha, funcs = scan_riscv_elf64(p)
         sp_fns = [f for f in funcs if f["vec_spills"] > 0]
         rvv_sum = sum(f["rvv_insts"] for f in funcs)
-        assert len(funcs) == expected_fns, f"{fname}: expected {expected_fns} fns, got {len(funcs)}"
-        assert len(sp_fns) == 0, f"{fname}: unexpected spill functions {sp_fns}"
+        if len(funcs) != expected_fns or sp_fns:
+            raise ValueError(f"{fname}: {len(funcs)} functions, unexpected stack references: {sp_fns}")
         tot_fns += len(funcs)
         tot_rvv += rvv_sum
         tot_spill_fns += len(sp_fns)
@@ -93,12 +89,13 @@ def main():
             "rvv_instructions": rvv_sum,
             "spill_functions": len(sp_fns),
         }
-        print(f"  {fname:26s} | fns={len(funcs):4d} | rvv_insts={rvv_sum:6d} | vector_spills=0")
+        print(f"  {fname:26s} | fns={len(funcs):4d} | rvv_insts={rvv_sum:6d} | stack_pattern_matches=0")
 
     ctrl_p = OBJ_DIR / CONTROL_OBJECT[0]
     ctrl_sha, ctrl_funcs = scan_riscv_elf64(ctrl_p)
     ctrl_spills = [f for f in ctrl_funcs if f["vec_spills"] > 0]
-    assert len(ctrl_spills) > 0, "Positive control qsim_baselines.o failed to detect expected vector stack spills"
+    if not ctrl_spills:
+        raise ValueError("No matches in the qsim positive control")
     report["positive_control"] = {
         "object": CONTROL_OBJECT[0],
         "description": CONTROL_OBJECT[1],
@@ -107,9 +104,8 @@ def main():
         "spill_functions_detected": len(ctrl_spills),
         "total_spill_instructions": sum(f["vec_spills"] for f in ctrl_spills),
     }
-    assert tot_fns == 1930, f"Expected 1,930 CoRVQ kernel functions, got {tot_fns}"
-    assert tot_rvv == 251087, f"Expected 251,087 RVV instructions, got {tot_rvv}"
-    assert tot_spill_fns == 0 and tot_spill_insts == 0
+    if (tot_fns, tot_rvv, tot_spill_fns, tot_spill_insts) != (1930, 251087, 0, 0):
+        raise ValueError("Unexpected kernel, instruction or stack-reference count")
     report["totals"] = {
         "corvq_kernel_functions": tot_fns,
         "corvq_rvv_instructions": tot_rvv,
@@ -118,8 +114,8 @@ def main():
     }
     if report != json.loads(OUT_JSON.read_text(encoding="utf-8")):
         raise ValueError(f"Object hashes or audit results differ from {OUT_JSON.name}")
-    print(f"VERIFIED: {tot_fns} compiled CoRVQ kernels ({tot_rvv:,} RVV insts), 0 vector stack spills "
-          f"(positive control {CONTROL_OBJECT[0]}: {len(ctrl_spills)} spill fns detected).")
+    print(f"{tot_fns} compiled CoRVQ kernels ({tot_rvv:,} RVV insts), 0 x2/x8 vector memory references "
+          f"(positive control {CONTROL_OBJECT[0]}: {len(ctrl_spills)} functions matched).")
 
 
 if __name__ == "__main__":

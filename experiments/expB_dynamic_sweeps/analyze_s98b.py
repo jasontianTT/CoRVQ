@@ -1,4 +1,4 @@
-"""Analyze Campaign S98-B (100-Step Dynamic Parameter Sweep: B1 const vs B2 upstream CAST runtime vs B3 CoRVQ re-prepare vs B4 CoRVQ guarded cache)."""
+"""Compare CAST and CoRVQ on two 100-step parameter sweeps."""
 import json
 import pathlib
 import sys
@@ -9,29 +9,52 @@ RES = ART_ROOT / "results"
 
 
 def analyze_board(jsonl_path: pathlib.Path, host_compile: dict, brd_key: str, vlen_key: str):
-    recs = [json.loads(l) for l in jsonl_path.read_text().splitlines() if l.strip()]
-    b1_map = {r["workload"]: r for r in recs if r["schema"] == "s98b-b1-const"}
-    steps_by_wk = {}
-    for r in recs:
-        if r["schema"] == "s98b-step":
-            steps_by_wk.setdefault(r["workload"], []).append(r)
-    sum_map = {r["workload"]: r for r in recs if r["schema"] == "s98b-workload-summary"}
-
-    print(f"\n==================== {brd_key} ({vlen_key}) ====================")
+    recs = [json.loads(line) for line in jsonl_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    width = int(vlen_key[1:])
+    workloads = ("hubbard_fsim_n16", "maxcut_qaoa_n16")
+    if len(recs) != 205 or recs[-1] != {"schema": "s98b-done", "vlen_bits": width, "correct": True}:
+        raise ValueError(f"{brd_key}: incomplete parameter sweep")
+    if len({r["boot_id"] for r in recs[:-1]}) != 1 or any(r["vlen_bits"] != width for r in recs):
+        raise ValueError(f"{brd_key}: inconsistent boot or vector length")
+    print(f"\\n{brd_key} ({vlen_key})")
     out = {}
-    for wk in ("hubbard_fsim_n16", "maxcut_qaoa_n16"):
+    for wk in workloads:
         hc = host_compile["workloads"][wk][vlen_key]
-        b1 = b1_map[wk]
-        sm = sum_map[wk]
-        st = steps_by_wk[wk]
+        rows = [r for r in recs[:-1] if r["workload"] == wk]
+        if [r["schema"] for r in rows] != ["s98b-b1-const"] + ["s98b-step"] * 100 + ["s98b-workload-summary"]:
+            raise ValueError(f"{brd_key}/{wk}: incomplete or misordered records")
+        b1, st, sm = rows[0], rows[1:-1], rows[-1]
         n_steps = len(st)
+        if sm["steps"] != n_steps or b1["ops"] != hc["ops"]:
+            raise ValueError(f"{brd_key}/{wk}: inconsistent step or operator count")
+        for i, r in enumerate(st):
+            if (r["step"] != i or r["boundary"] != int(i >= 90) or r["ops"] != hc["ops"]
+                    or min(r["b4_hits"], r["b4_misses"]) < 0 or r["b4_hits"] + r["b4_misses"] != r["ops"]):
+                raise ValueError(f"{brd_key}/{wk}: invalid step {i}")
+        # The board prints totals in ms to three decimals. Check the original precision
+        # before using those totals to reproduce the published per-step means.
+        for mode, stage in (("b2", "conv"), ("b3", "cls"), ("b4", "guard")):
+            for field in ("fuse", "exec", stage):
+                key = f"{mode}_{field}"
+                times = [r[key + "_ns"] for r in st]
+                if not all(t > 0 for t in times) or not abs(sum(times) - sm[key + "_ms"] * 1e6) <= 500:
+                    raise ValueError(f"{brd_key}/{wk}: inconsistent {key} timing total")
+            errors = [r[mode + "_err"] for r in st]
+            if not all(0 <= e < float("inf") for e in errors) or max(errors) != sm[mode + "_worst_err"]:
+                raise ValueError(f"{brd_key}/{wk}: inconsistent {mode} error")
+        for key in ("b4_hits", "b4_misses"):
+            if sum(r[key] for r in st) != sm[key]:
+                raise ValueError(f"{brd_key}/{wk}: inconsistent {key}")
+        if sum(r["b4_misses"] for r in st if r["boundary"]) != sm["b4_boundary_misses"]:
+            raise ValueError(f"{brd_key}/{wk}: inconsistent boundary misses")
+
         # B1: constant-folded step 0 exec+conv + conservative step-0 8c compile (and 5-step mean)
         b1_step_exec_ms = b1["exec_ns"] / 1e6
         b1_step_conv_ms = b1["conv_ns"] / 1e6
         b1_comp_step0_ms = hc["b1_const_step0_llvm_8c_ms"]
         b1_comp_mean_ms = hc["b1_const_5step_mean_llvm_8c_ms"]
 
-        # B2: genuine upstream CAST c53ac13 compile-once runtime-coefficient RVV port
+        # B2: CAST c53ac13 compile-once runtime-coefficient RVV port
         b2_comp_once_llvm_ms = hc["b2_runtime_once_llvm_8c_ms"]
         b2_comp_once_tot_ms = hc["b2_runtime_once_total_8c_ms"]
         b2_step_fuse_ms = sm["b2_fuse_ms"] / n_steps
@@ -39,19 +62,19 @@ def analyze_board(jsonl_path: pathlib.Path, host_compile: dict, brd_key: str, vl
         b2_step_conv_ms = sm["b2_conv_ms"] / n_steps
         b2_step_tot_ms = b2_step_fuse_ms + b2_step_exec_ms + b2_step_conv_ms
 
-        # B3: CoRVQ compile-free full re-prepare (0 ms compile!)
+        # B3: CoRVQ compile-free full re-prepare
         b3_step_fuse_ms = sm["b3_fuse_ms"] / n_steps
         b3_step_cls_ms = sm["b3_cls_ms"] / n_steps
         b3_step_exec_ms = sm["b3_exec_ms"] / n_steps
         b3_step_tot_ms = b3_step_fuse_ms + b3_step_cls_ms + b3_step_exec_ms
 
-        # B4: CoRVQ structure-guarded plan cache (0 ms compile!)
+        # B4: CoRVQ structure-guarded plan cache
         b4_step_fuse_ms = sm["b4_fuse_ms"] / n_steps
         b4_step_guard_ms = sm["b4_guard_ms"] / n_steps
         b4_step_exec_ms = sm["b4_exec_ms"] / n_steps
         b4_step_tot_ms = b4_step_fuse_ms + b4_step_guard_ms + b4_step_exec_ms
 
-        # Separate continuous (steps 1..89) vs boundary (steps 90..99) cache hit rates!
+        # Separate continuous (steps 1..89) vs boundary (steps 90..99) cache statistics.
         cont_steps = [r for r in st if r["step"] > 0 and r["boundary"] == 0]
         bnd_steps = [r for r in st if r["boundary"] == 1]
         cont_hits = sum(r["b4_hits"] for r in cont_steps)
@@ -59,7 +82,7 @@ def analyze_board(jsonl_path: pathlib.Path, host_compile: dict, brd_key: str, vl
         bnd_misses = sum(r["b4_misses"] for r in bnd_steps)
         bnd_tot = sum(r["b4_hits"] + r["b4_misses"] for r in bnd_steps)
 
-        # Cumulative end-to-end time at N = 1, 10, 50, 100 (actual measured sum for B2/B3/B4; B1 uses measured exec + step0 LLVM compile!)
+        # Cumulative end-to-end time at N = 1, 10, 50, 100 (actual measured sum for B2/B3/B4; B1 uses measured exec + step 0 compilation and mean B2 fusion time)
         def cum_actual(steps_list, key_list, init_ms=0.0):
             return {N: round(init_ms + sum(sum(r[k] for k in key_list) for r in steps_list[:N]) / 1e6, 2) for N in (1, 10, 50, 100)}
 
@@ -71,7 +94,7 @@ def analyze_board(jsonl_path: pathlib.Path, host_compile: dict, brd_key: str, vl
         cum_b4 = cum_actual(st, ("b4_fuse_ns", "b4_guard_ns", "b4_exec_ns"), 0.0)
 
         print(f"\n  Workload: {wk} ({n_steps} steps, {hc['ops']} F=3 ops, worst err B2={sm['b2_worst_err']:.2e} B3={sm['b3_worst_err']:.2e} B4={sm['b4_worst_err']:.2e})")
-        print(f"    B1 (CAST const recompile): compile_step0={b1_comp_step0_ms:.0f}ms (5-step mean={b1_comp_mean_ms:.0f}ms), exec={b1_step_exec_ms:.2f}ms + conv={b1_step_conv_ms:.2f}ms | cum@100={cum_b1_cons[100]/1000:.1f}s")
+        print(f"    B1 (projected recompile): compile_step0={b1_comp_step0_ms:.0f}ms (5-step mean={b1_comp_mean_ms:.0f}ms), exec={b1_step_exec_ms:.2f}ms + conv={b1_step_conv_ms:.2f}ms | cum@100={cum_b1_cons[100]/1000:.1f}s")
         print(f"    B2 (CAST runtime once):    compile_once={b2_comp_once_llvm_ms:.0f}ms (w/IR={b2_comp_once_tot_ms:.0f}ms), per-step: fuse={b2_step_fuse_ms:.2f} exec={b2_step_exec_ms:.2f} conv={b2_step_conv_ms:.2f} (tot={b2_step_tot_ms:.2f}ms) | cum@1={cum_b2_llvm[1]:.1f}ms @10={cum_b2_llvm[10]:.1f}ms @100={cum_b2_llvm[100]:.1f}ms (steady100={cum_b2_steady[100]:.1f}ms)")
         print(f"    B3 (CoRVQ full re-prep):   compile=0ms, per-step: fuse={b3_step_fuse_ms:.2f} cls={b3_step_cls_ms:.2f} exec={b3_step_exec_ms:.2f} (tot={b3_step_tot_ms:.2f}ms) | cum@1={cum_b3[1]:.1f}ms @10={cum_b3[10]:.1f}ms @100={cum_b3[100]:.1f}ms")
         print(f"    B4 (CoRVQ guarded cache):  compile=0ms, per-step: fuse={b4_step_fuse_ms:.2f} grd={b4_step_guard_ms:.2f} exec={b4_step_exec_ms:.2f} (tot={b4_step_tot_ms:.2f}ms) | cum@1={cum_b4[1]:.1f}ms @10={cum_b4[10]:.1f}ms @100={cum_b4[100]:.1f}ms")
@@ -124,8 +147,9 @@ def main():
         print(f"\nWrote {archived}")
     else:
         ref = json.loads(archived.read_text(encoding="utf-8"))
-        assert ref == json.loads(json.dumps(summary)), "Recomputed S98B summary differs from archived S98B_dynamic_summary.json!"
-        print(f"\nVERIFIED: Recomputed S98B 100-step summary matches {archived.name} 100%.")
+        if ref != json.loads(json.dumps(summary)):
+            raise ValueError(f"Recomputed results differ from {archived.name}")
+        print(f"Matched {archived.name}")
 
 
 if __name__ == "__main__":
