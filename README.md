@@ -1,41 +1,45 @@
 # CoRVQ: Decoupling Gate Fusion from Register Pressure for Compile-Free Quantum Circuit Simulation on RISC-V Vector Processors
 
-Official open-source reproducibility artifact (https://github.com/jasontianTT/CoRVQ) accompanying the manuscript submitted to *Future Generation Computer Systems (FGCS)*.
+CoRVQ is a state-vector quantum circuit simulator for RISC-V processors with the vector extension (RVV). When a fused gate acts on several independent groups of amplitudes, CoRVQ finishes one group, writes its outputs back, and reuses the input registers for the next group.
 
-## Overview
-**CoRVQ** (Component-local Register reuse for Vectorized Quantum simulation) bounds live complex inputs of an in-place fused quantum operator by the maximum connected-component size $k \le d$ of its support graph $G_U$. This repository archives:
+## Download the research artifact
 
-- **Core RVV 1.0 execution engine & Span-Safe VLA dispatch** (`src/core/`, `src/fp64_univ3q/`, `src/fuser4q/`)
-- **Precompiled canonical partition library generators** (`kernels/`: 137 exact scalar-category classes, 21 three-qubit partitions, 64 four-qubit partitions)
-- **Hardware evaluation harnesses & analysis pipelines** (`experiments/`):
-  - `expA_fusion_ablation/`: Unified Stage-1 five-policy four-qubit fusion ablation across 29 circuits (Tables 6–7, Fig. 8)
-  - `expB_dynamic_sweeps/`: Live 100-step fixed-topology dynamic parameter sweeps with exact 32-byte structure-guarded plan reuse (`B1–B4`; Table 8, Fig. 9)
-  - `expC_multicore_cosched/`: Live 8-core OrangePi RV2 fixed-budget multi-job co-scheduling (Table 14, Fig. 10b)
-  - `s84_fp64_and_vlen/` & `s86_fusion_cliff/`: Dual-silicon FP32/FP64 scaling, unseen Hubbard fSim / `rxy+cp` generalization, and 128/256/512-bit single-ELF QEMU verification
-- **Correctness & static audit suites** (`correctness/`): 9-case adversarial guard unit tests (including injected FNV-1a collision & NaN/Inf rejection) and 114-module CAST `B2` LLVM IR 100-step scalar-support verifier
-- **Benchmarks, raw logs, & processed summaries** (`benchmarks/`, `results/`)
-- **Figure scripts, publication SVGs/PNGs, Supplementary Material, & Claim Manifest** (`figures_and_tables/`, `supplementary/`, `claim_manifest.md`)
+[Download CoRVQ_GitHub_Release_Ready.zip](https://github.com/jasontianTT/CoRVQ/raw/main/CoRVQ_GitHub_Release_Ready.zip) (5.7 MiB)
 
-## Platforms & Toolchains
-| Platform | Core & ISA | Vector Width | Memory | OS & Compiler |
-|---|---|---|---|---|
-| Canaan Kendryte K230 | 1× XuanTie C908 (1.6 GHz), RV64GCV | 128-bit (`L = 4` FP32 / `2` FP64) | 512 KiB L2 | RT-Smart; GCC 15 `-O3 -march=rv64gcv` |
-| OrangePi RV2 | 8× Ky X1 (1–8 pinned cores), RV64GCV | 256-bit (`L = 8` FP32 / `4` FP64) | 2× 512 KiB L2 clusters, 3.9 GB 1-ch LPDDR4X | Linux 6.6; GCC 15 `-O3 -fopenmp -march=rv64gcv` |
-| QEMU RVV / Host LLVM | `qemu-riscv64` user emulation / 8-core x86-64 | VLEN ∈ {128, 256, 512} | Host DRAM | Clang/LLVM 19.1.1 `-O3` (CAST `c53ac13` IR ports) |
+The archive contains the code, benchmark inputs, and measurements for the paper. Use the extracted archive for the commands below. The files visible in the repository tree are an earlier snapshot and lack some of the inputs used by these scripts.
 
-## External Baselines & Licenses
-External baselines evaluated in this study are obtained from their upstream open-source repositories (not redistributed verbatim here):
-- Google `qsim`: https://github.com/quantumlib/qsim
-- `qsim_rvv` (rev. `50c200b`): https://github.com/KTH-ScaLab/qsim_rvv
-- Upstream `CAST` (rev. `c53ac13`): https://github.com/narix10yc/cast_simulator
-- `QASMBench`: https://github.com/pnnl/QASMBench
+## Recompute the results
 
-## Quick Verification (No Hardware Required)
-1. **Adversarial Guard Unit Tests** (`correctness/test_guard_adversarial_9cases.cc`): verifies exact 32-byte category comparison, IEEE-754 finiteness rejection, signed `±0.0`, and injected FNV-1a collision rejection.
-2. **Re-analyze Hardware Archives**:
-   ```bash
-   python experiments/expA_fusion_ablation/analyze_s98a.py
-   python experiments/expB_dynamic_sweeps/analyze_s98b.py
-   python experiments/expC_multicore_cosched/analyze_s98c.py
-   ```
-3. **Trace Every Paper Claim**: see [`claim_manifest.md`](claim_manifest.md) for the complete mapping from manuscript headline metrics to raw JSONL/JSON archives and table/figure locations.
+Extract the ZIP into an empty directory and run these commands from the directory containing `experiments/` and `results/`. They use Python 3.10 or later and the archived measurements from the Canaan K230 and Orange Pi RV2. No board is required.
+
+```sh
+python experiments/expA_fusion_ablation/analyze_s98a.py
+python experiments/expB_dynamic_sweeps/analyze_s98b.py
+python experiments/expC_multicore_cosched/analyze_s98c.py
+```
+
+The scripts compare five fusion policies across 29 circuits, track plan reuse over 100 parameter updates, and measure how throughput changes when concurrent jobs share eight cores. Each script reads records from `results/raw/` and checks its output against the corresponding summary in `results/`.
+
+## Inspect the generated code
+
+```sh
+python correctness/audit_1930_compiled_kernels.py
+python correctness/audit_cast_b2_ir_100steps.py
+```
+
+The first script scans the compiled kernels for vector stack spills. The second checks which matrix entries the CAST kernels load across the parameter sweeps. The archive includes the object files and LLVM IR for both vector widths (128 and 256 bits).
+
+## Repository layout
+
+- `src/` and `kernels/` contain the simulator and kernel generators.
+- `benchmarks/` contains circuit templates and parameter sequences.
+- `experiments/` contains build scripts, board runners, and analysis code.
+- `figures_and_tables/` contains the figure scripts and rendered plots.
+- `claim_manifest.md` lists the comparisons, timing definitions, and evidence used in the paper.
+
+## Reference implementations and benchmarks
+
+- [Google qsim](https://github.com/quantumlib/qsim)
+- [qsim_rvv](https://github.com/KTH-ScaLab/qsim_rvv) at `50c200b`
+- [CAST](https://github.com/narix10yc/cast_simulator) at `c53ac13`
+- [QASMBench](https://github.com/pnnl/QASMBench)
